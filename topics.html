@@ -118,7 +118,7 @@ a{color:var(--accent)}
 </head><body>
 <div class="wrap">
 <h1>考点专题</h1>
-<p class="sub">每个 Tab 一个专题：公式总表 → 规律 → 考点 → 坑 → 分级样例题 → 真题对照。数列与组合已建完；绝对值与韦达、应用题、几何三个 Tab 列出已有材料，内容待建。</p>
+<p class="sub">每个 Tab 一个专题：公式总表 → 规律 → 考点 → 坑 → 分级样例题 → 真题对照。五个专题全部建完：数列、组合、绝对值·韦达、应用题、几何。</p>
 
 <nav class="tabs" id="tabs">
   <button data-t="seq" class="on">数列 · 等差/等比</button>
@@ -349,21 +349,467 @@ a{color:var(--accent)}
 
 <!-- ============================ 其余 Tab（待建） ============================ -->
 <section id="t-alg" hidden>
-<h2>绝对值 · 韦达 · 判别式</h2>
+<h2>一句话总览</h2>
 <div class="card">
-  <p class="todo">这个 Tab 的内容还没建。它会包含：绝对值去符号的两条路径（平方 / 分类）、韦达三件套（和、积、平方和）、判别式的三种用法（存在性 / 恒正 / 参数范围）。</p>
-  <p style="margin-bottom:0">已有的材料：<br>
-  <a href="知识库/index.html">知识库</a>里的卡：判别式、韦达定理、绝对值符号、不等式解集、齐次化、二次函数恒正、抛物线定系数、抛物线与坐标轴围成面积。<br>
-  <a href="考点识别.html">考点识别页</a>的 M6 方程与判别式（10 题，含“每个选项在想什么”）。</p>
+  <p style="margin:0 0 8px">这三块不是三个并列考点，而是<em>一条判定链</em>：条件先被翻译成「和 $s$ 与积 $p$」，韦达定理给出候选的 $x$、$y$，判别式 $\Delta=s^2-4p$ 再删掉实数里根本不存在的那一组。绝对值走另一条支线：它不看大小，只数「有几个负号」。</p>
+  <div class="key">判据：看到「两个实数 $x,y$ 满足…」就写 $s=x+y$、$p=xy$，最后必验 $\Delta\ge0$；看到一整串绝对值就问「负号个数有几种」；看到「对任意 $x$ 恒正」就同时写开口和 $\Delta$。三者各管一件事：<em>符号、和积、存在性</em>。</div>
+</div>
+
+<h2>公式总表</h2>
+<div class="card">
+  <h3>一、绝对值（5 条）</h3>
+  <div class="fx"><div class="fxname">去符号的三条路</div>
+  <div class="fxeq">$|x|=\sqrt{x^2}$，$|x|^2=x^2$，$|x|=a\iff x=\pm a\ (a\ge0)$</div>
+  <div class="fxuse">平方最省事；等式先写 $a\ge0$，再拆正负</div></div>
+<div class="fx"><div class="fxname">一次绝对值不等式</div>
+  <div class="fxeq">$|ax+b|\lt c\iff -c\lt ax+b\lt c\quad(c\gt0)$</div>
+  <div class="fxuse">求含参范围；$c\le0$ 时直接判无解</div></div>
+<div class="fx"><div class="fxname">分式取符号</div>
+  <div class="fxeq">$\dfrac{|a|}{a}=\pm1$</div>
+  <div class="fxuse">整串的值只由负号个数决定，和数值大小无关</div></div>
+<div class="fx"><div class="fxname">三角不等式</div>
+  <div class="fxeq">$|a+b|\le|a|+|b|$，等号 $\iff ab\ge0$</div>
+  <div class="fxuse">判「等号能不能取到」；取不到就不能当最值</div></div>
+<div class="fx"><div class="fxname">数轴上的距离和</div>
+  <div class="fxeq">$|x-a|+|x-b|\ge|a-b|$</div>
+  <div class="fxuse">求最小值；等号在 $a\le x\le b$ 上取到</div></div>
+
+  <h3>二、韦达（5 条）</h3>
+  <div class="fx"><div class="fxname">韦达定理与本卷记法</div>
+  <div class="fxeq">$x_1+x_2=-\dfrac{b}{a}$，$x_1x_2=\dfrac{c}{a}$；记 $s=x_1+x_2$，$p=x_1x_2$</div>
+  <div class="fxuse">凡是对称式，先换成 $s,p$ 再算</div></div>
+<div class="fx"><div class="fxname">平方和、立方和</div>
+  <div class="fxeq">$x_1^2+x_2^2=s^2-2p$，$x_1^3+x_2^3=s^3-3ps$</div>
+  <div class="fxuse">题目问「两根平方和」时唯一入口</div></div>
+<div class="fx"><div class="fxname">两根之差</div>
+  <div class="fxeq">$|x_1-x_2|=\dfrac{\sqrt{\Delta}}{|a|}$</div>
+  <div class="fxuse">给「两根相差 1」这类条件，直接换成 $\Delta$</div></div>
+<div class="fx"><div class="fxname">倒数和</div>
+  <div class="fxeq">$\dfrac{1}{x_1}+\dfrac{1}{x_2}=\dfrac{s}{p}$</div>
+  <div class="fxuse">分母是先验条件：先确认 $p\neq0$</div></div>
+<div class="fx"><div class="fxname">两根的符号</div>
+  <div class="fxeq">$p\lt0\iff$ 异号；$p\gt0$ 时同号，同正再要 $s\gt0$，同负再要 $s\lt0$</div>
+  <div class="fxuse">「两根一正一负」「两根都为正」</div></div>
+
+  <h3>三、判别式与二次（6 条）</h3>
+  <div class="fx"><div class="fxname">判别式</div>
+  <div class="fxeq">$\Delta=b^2-4ac$：$\Delta\gt0$ 两个不等实根，$\Delta=0$ 一个重根，$\Delta\lt0$ 无实根</div>
+  <div class="fxuse">判「这组解在实数里到底存不存在」，不是判算得对不对</div></div>
+<div class="fx"><div class="fxname">二次函数恒正</div>
+  <div class="fxeq">$ax^2+bx+c\gt0$ 对一切 $x$ 成立 $\iff a\gt0$ 且 $\Delta\lt0$</div>
+  <div class="fxuse">先确认 $a\neq0$，否则退化成一次式另判</div></div>
+<div class="fx"><div class="fxname">二次不等式解集</div>
+  <div class="fxeq">$a\gt0$，两根 $x_1\lt x_2$：$\gt0$ 取两侧，$\lt0$ 取中间</div>
+  <div class="fxuse">解集题的第一笔一定是先求两根</div></div>
+<div class="fx"><div class="fxname">高次不等式</div>
+  <div class="fxeq">$(x-x_1)(x-x_2)(x-x_3)\gt0$</div>
+  <div class="fxuse">标根后从右往左穿线：奇数重根穿过、偶数重根反弹</div></div>
+<div class="fx"><div class="fxname">反构造方程</div>
+  <div class="fxeq">$x,y$ 是 $t^2-st+p=0$ 的两根</div>
+  <div class="fxuse">给和与积反求两个数；解出后仍要验 $\Delta$</div></div>
+<div class="fx"><div class="fxname">与坐标轴围成的三角形面积</div>
+  <div class="fxeq">$S=\dfrac{|c|\,\sqrt{\Delta}}{2|a|}$</div>
+  <div class="fxuse">顶点在 $(0,c)$，底是两交点间距 $|x_1-x_2|$</div></div>
+</div>
+
+<h2>规律：这三个工具是一条链</h2>
+<div class="card">
+  <ol class="rule">
+    <li><em>韦达给候选，判别式删候选。</em>由 $s,p$ 反推 $x,y$ 只完成了第一步；$s^2-4p\lt0$ 时这组数在实数里不存在，前面的计算全部作废。顺序不能反。</li>
+    <li><em>绝对值只和「符号个数」打交道。</em>$\frac{|a|}{a}$ 只能取 $\pm1$，所以整串式子的值域是一个有限集合，题目问「能否确定」就等于问「这个集合是不是只有一个元素」。</li>
+    <li><em>判别式判存在性，只能否定。</em>$\Delta\gt0$ 说明有两个实根，但不说明这两个根满足题目要的符号、大小或范围；后面还得补 $s,p$ 的条件。</li>
+    <li><em>二次不等式的解集只看两件事：开口朝哪、根在哪里。</em>恒正只是「开口向上且没有实根」的极端情形，所以它比解集题更早一步就能判死。</li>
+  </ol>
+</div>
+
+<h2>考点清单（6 类）</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">① 绝对值化简与定值</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">式子含 $\frac{|a|}{a}$、$|ab|$、$|a|+|b|$，问「值能否确定」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">先列出所有可能的负号个数，逐个算，再看结果是否唯一</span></div></div>
+  <div class="kt"><div class="kt-t">② 绝对值方程与不等式</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">$|x-a|=b$、$|x-a|\lt b$、问 $|x-a|+|x-b|$ 的最小值</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">等式先写 $b\ge0$ 再拆正负；距离和先画数轴、找两点距离</span></div></div>
+  <div class="kt"><div class="kt-t">③ 韦达求对称式</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">已知 $x+y$、$xy$，问 $x^2+y^2$、$\frac{1}{x}+\frac{1}{y}$、$x^3+y^3$</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">把目标式整体换成 $s,p$ 的表达式，不要单独求根</span></div></div>
+  <div class="kt"><div class="kt-t">④ 判别式判存在性</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">「两个实数根」「有两解」「求参数 $k$ 的范围」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">写 $\Delta=b^2-4ac$，同时确认二次项系数不为 $0$</span></div></div>
+  <div class="kt"><div class="kt-t">⑤ 二次不等式与解集</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">给两个集合、给 $A\cap B$、问端点</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">因式分解 → 标根 → 穿线，再逐个端点确认开闭</span></div></div>
+  <div class="kt"><div class="kt-t">⑥ 定系数与反构造方程</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">给抛物线上的两个点；给和与积反求两个数</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">代点得方程组；或用 $t^2-st+p=0$ 造方程后验 $\Delta$</span></div></div>
+</div>
+
+<h2>六个坑</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">① 韦达出候选就交卷</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">$x+y=4$、$xy=6$，直接写 $x^2+y^2=16-12=4$</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">算完 $s^2-2p$ 再算 $\Delta=s^2-4p$；$\Delta\lt0$ 时这组数根本不存在，答案要写「无实数解」</span></div></div>
+  <div class="kt"><div class="kt-t">② 绝对值只试一种符号</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">$abc\gt0$ 只试「全正」，得 4 就交卷</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">把负号个数列完：0 个和 2 个都要算，结果不同就不能确定</span></div></div>
+  <div class="kt"><div class="kt-t">③ 恒正只验判别式</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">$ax^2+bx+c\gt0$ 只写 $\Delta\lt0$</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">先确认 $a\gt0$；开口向下时 $\Delta\lt0$ 得到的是恒负，正好反了</span></div></div>
+  <div class="kt"><div class="kt-t">④ 解集端点开闭反了</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">$x^2+ax+b\le0$ 的解集写成 $(-1,3)$</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">$\le$ 含等号，端点用闭区间；每个端点单独对一次</span></div></div>
+  <div class="kt"><div class="kt-t">⑤ 平方和的正负号记错</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">把 $x^2+y^2$ 写成 $s^2+2p$</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">$(x+y)^2=x^2+y^2+2xy$，移项后是减 $2p$，展开一次就记住</span></div></div>
+  <div class="kt"><div class="kt-t">⑥ $a=0$ 时照样用判别式</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">给的式子是 $ax^2+bx+c$，不检查 $a\neq0$ 就写 $\Delta$</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">凡二次项带参数，先分 $a=0$、$a\neq0$ 两支，再谈判别式</span></div></div>
+</div>
+
+<h2>分级样例题（6 道，先自己算）</h2>
+<div class="card">
+  <div class="tagline"><span class="tag g">送分</span><span class="tag">A1</span></div>
+  <div class="q"><div class="stem">$x_1$、$x_2$ 是方程 $2x^2-5x+1=0$ 的两个根，求 $x_1^2+x_2^2$。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$\dfrac{21}{4}$。<br>
+      $s=x_1+x_2=\dfrac{5}{2}$，$p=x_1x_2=\dfrac{1}{2}$。$x_1^2+x_2^2=s^2-2p=\dfrac{25}{4}-1=\dfrac{21}{4}$。<br>
+      <span class="mut">先验 $\Delta=25-8=17\gt0$，实根确实存在，这一步必须有。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag g">送分</span><span class="tag">A2</span></div>
+  <div class="q"><div class="stem">求 $|x-2|+|x+3|$ 的最小值。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$5$。<br>
+      数轴上点到 $2$ 与到 $-3$ 的距离之和，最小就是这个距离 $|2-(-3)|=5$，在 $-3\le x\le2$ 上取到。<br>
+      <span class="mut">套公式是 $|a-b|$，两个端点的坐标差；不要算成 $2+3$ 以外的东西——这里数值上相同，但换成 $|x-2|+|x-5|$ 答案就是 $3$。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag r">易错</span><span class="tag">A3</span></div>
+  <div class="q"><div class="stem">设 $x$、$y$ 为实数，且 $x+y=4$，$xy=6$，求 $x^2+y^2$。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：不存在这样的实数 $x,y$，所以 $x^2+y^2$ 无定义。<br>
+      $x,y$ 应是 $t^2-4t+6=0$ 的两根，$\Delta=16-24=-8\lt0$，实数里没有。<br>
+      <span class="mut">若直接套 $s^2-2p=16-12=4$，得到的是一个虚构数对的「平方和」。这正是第 9 题丢分的地方。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag r">易错</span><span class="tag">A4</span></div>
+  <div class="q"><div class="stem">$a$、$b$、$c$ 为非零实数，且 $abc\gt0$，求 $\dfrac{|a|}{a}+\dfrac{|b|}{b}+\dfrac{|c|}{c}$ 的值。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：不能确定，可取 $3$ 或 $-1$。<br>
+      每项只取 $\pm1$。$abc\gt0$ 说明负号个数是 $0$ 或 $2$：$0$ 个负号得 $1+1+1=3$；$2$ 个负号得 $-1-1+1=-1$。<br>
+      <span class="mut">两个值都能取到，所以题目问「能否确定」时答案是「不能」。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag">难</span><span class="tag">A5</span></div>
+  <div class="q"><div class="stem">若 $x^2-2ax+a+2\gt0$ 对一切实数 $x$ 成立，求 $a$ 的取值范围。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$-1\lt a\lt2$。<br>
+      二次项系数为 $1$，开口向上；恒正只需 $\Delta\lt0$。$\Delta=4a^2-4(a+2)=4(a^2-a-2)=4(a-2)(a+1)$，令其小于 $0$ 得 $(a-2)(a+1)\lt0$，解得 $-1\lt a\lt2$。<br>
+      <span class="mut">这题开口方向是白送的，所以只用判别式；若二次项系数含参，必须先讨论它。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag">难</span><span class="tag">A6</span></div>
+  <div class="q"><div class="stem">$x_1$、$x_2$ 是方程 $x^2-(k+1)x+k-1=0$ 的两个实根，且 $x_1^2+x_2^2=4$，求 $k$。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$k=1$ 或 $k=-1$。<br>
+      $s=k+1$，$p=k-1$。$x_1^2+x_2^2=s^2-2p=(k+1)^2-2(k-1)=k^2+3$，令其等于 $4$ 得 $k^2=1$，$k=\pm1$。<br>
+      回验：$\Delta=(k+1)^2-4(k-1)=k^2-2k+5=(k-1)^2+4\gt0$ 恒成立，两个值都合法。<br>
+      <span class="mut">逐个代回去也对：$k=1$ 时方程 $x(x-2)=0$，两根 $0,2$，平方和 $4$；$k=-1$ 时 $x^2-2=0$，两根 $\pm\sqrt{2}$，平方和 $4$。</span>
+    </div></details>
+  </div>
+</div>
+
+<h2>真题对照：2026 管综里这一类考了几道</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">第 5 题 · 抛物线定系数 · 档位 A · 答案 A</div>
+    <div class="kt-q">直线 $y=x$ 与抛物线 $y=ax^2+bx+1$ 的交点为 $(1,1)$、$(2,2)$，求 $a$、$b$。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">给了交点就代点：$a+b=0$、$2a+b=\dfrac{1}{2}$，相减得 $a=\dfrac{1}{2}$、$b=-\dfrac{1}{2}$。两个方程解两个未知数，与判别式无关。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式表「反构造方程」的反向用法 + 考点⑥</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 9 题 · 韦达 + 判别式 · 档位 A · 答案 B</div>
+    <div class="kt-q">实数 $x,y$ 满足 $xy+x+y=10$、$x^2y+xy^2=24$，求 $x^2+y^2$。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">令 $s=x+y$、$p=xy$，条件变成 $p+s=10$、$ps=24$，所以 $s,p$ 是 $t^2-10t+24=0$ 的两根，即 $\{6,4\}$。$s=4,p=6$ 时 $\Delta=16-24\lt0$ 舍去；剩下 $s=6,p=4$，$s^2-2p=28$。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式表「反构造方程」+ 坑①；与样例题 A3 是同一个陷阱</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 17 题 · 二次函数恒正 · 档位 C · 答案 C</div>
+    <div class="kt-q">$f(x)=ax^2+bx+c$，判断 $f(x)\gt0$。（1）$a,b,c$ 成等比数列　（2）$a\gt0$</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">等比给 $b^2=ac$，于是 $\Delta=b^2-4ac=-3ac$。单看（1）时 $a$ 可以是负数，开口向下，不充分。联合后 $a\gt0$ 且 $b^2=ac\ge0$ 推出 $c\gt0$，于是 $\Delta\lt0$，开口向上又不碰 $x$ 轴，恒正。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式表「二次函数恒正」+ 坑③（只验 $\Delta$ 不验开口）</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 18 题 · 绝对值符号 · 档位 C · 答案 E</div>
+    <div class="kt-q">非零实数 $a,b,c$，判断 $\dfrac{|a|}{a}+\dfrac{|b|}{b}+\dfrac{|c|}{c}+\dfrac{|abc|}{abc}$ 的值能否确定。（1）$abc\gt0$　（2）$ab\gt0$</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">每项取 $\pm1$。（1）下负号个数为 $0$ 时得 $4$，为 $2$ 时得 $0$，两个结果不同，不充分。（2）只看 $a,b$ 同号，$c$ 自由。联合后推出 $c\gt0$，但 $a,b$ 可全正也可全负，仍是两个值。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式表「分式取符号」+ 考点①；与样例题 A4 是同一判定</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 19 题 · 不等式解集 · 档位 B · 答案 D</div>
+    <div class="kt-q">$A=\{x\mid(x^2-1)(x+2)\gt0\}$，$B=\{x\mid x^2+ax+b\le0\}$，判断 $A\cap B=\{x\mid 1\lt x\le3\}$。（1）$a=-2,b=-3$　（2）$a=-3,b=0$</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">先解不变量 $A$：$(x-1)(x+1)(x+2)\gt0$，三根 $-2,-1,1$，穿线得 $A=(-2,-1)\cup(1,+\infty)$。（1）给 $B=[-1,3]$，交得 $(1,3]$；（2）给 $B=[0,3]$，交得 $(1,3]$。两条件各自都够，答案 D。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式表「高次不等式」+「二次不等式解集」+ 坑④（端点开闭）</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 21 题 · 齐次化 · 档位 B · 答案 A</div>
+    <div class="kt-q">$a,b$ 为正实数，判断 $\dfrac{a-b+\frac{1}{5}}{a+b+1}$ 的值能否确定。（1）$\dfrac{b}{a}=\dfrac{2}{3}$　（2）$\dfrac{b}{a}=\dfrac{1}{3}$</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">令 $b=ta$，式子化成 $\dfrac{a(1-t)+\frac{1}{5}}{a(1+t)+1}$。要与 $a$ 无关，分子分母必须成比例：$\dfrac{1-t}{1+t}=\dfrac{1/5}{1}$，解得 $t=\dfrac{2}{3}$，此时值恒为 $\dfrac{1}{5}$。（2）的 $t=\dfrac{1}{3}$ 代回去仍是 $a$ 的函数。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">比值型条件统一用「分母常数项与分子常数项成比例」判恒定</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 24 题 · 均值不等式 · 档位 C · 答案 D（相邻，不属本类判据）</div>
+    <div class="kt-q">$a\gt0$、$b\gt0$，判断 $a+b$ 的最小值能否确定。（1）$\dfrac{1}{a}+\dfrac{1}{b}=3$　（2）$ab^2+a^2b=16$</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">（1）化成 $a+b=3ab$，再用 $ab\le\dfrac{(a+b)^2}{4}$ 得 $a+b\ge\dfrac{4}{3}$，在 $a=b=\dfrac{2}{3}$ 取到。（2）化成 $ab(a+b)=16$，同样放缩得 $a+b\ge4$，在 $a=b=2$ 取到。两条件各自都够。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">不属于绝对值／韦达／判别式，但用的是同一个动作：把条件先翻成一个方程，再动手</span></div></div>
+
+  <div class="key">本卷这一类考了 <em>6 道</em>（第 5、9、17、18、19、21 题），档位全在 A–C，没有一道是「直接求两个根」。另有第 24 题均值不等式，与本类共享「先翻成方程」这一步，单独记在这里不并进计数。</div>
+</div>
+
+<h2>和知识库怎么搭</h2>
+<div class="card">
+  <p style="margin:0 0 8px">公式表里每一条都有一个对应卡，卡里挂着真题和母题。点过去看的是同一套判断，不是另一份笔记。</p>
+  <div class="kt"><div class="kt-t">绝对值：只看负号个数</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Aabs-sign">打开卡「绝对值符号：只看负号个数」</a></span></div></div>
+  <div class="kt"><div class="kt-t">韦达：和与积可逆</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Avieta">打开卡「韦达定理：和与积是可逆的」</a></span></div></div>
+  <div class="kt"><div class="kt-t">判别式：判存在性</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Adiscriminant">打开卡「判别式：这组数到底存不存在」</a></span></div></div>
+  <div class="kt"><div class="kt-t">恒正：开口 + 判别式</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Aquadratic-sign">打开卡「二次函数恒正：开口 + 判别式两个条件」</a></span></div></div>
+  <div class="kt"><div class="kt-t">解集：穿针与开闭</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Ainequality-set">打开卡「不等式解集：穿针引线 + 端点开闭」</a></span></div></div>
+</div>
+
+<h2>怎么用这一页</h2>
+<div class="card">
+  <ol class="rule">
+    <li>先记住那条链：<em>条件 → $s,p$ → 韦达 → $\Delta$</em>。公式表里前 10 条都在这条链上，后 6 条是它的外围（恒正、解集、面积）。</li>
+    <li>再看六个坑，每条都问自己一句「我上次是不是这样丢的分」，答案不是「不会」而是「漏验」的，就重点标出来。</li>
+    <li>做六道样例题：A1、A2 各 30 秒；A3、A4 各 60 秒；A5 一分半；A6 两分钟，重点是回验 $\Delta$ 那一步。</li>
+    <li>最后读真题对照，按题号顺序重做第 9、19 题，只写「条件怎么翻成 $s,p$ 或集合」这一句，不写完整过程。</li>
+  </ol>
 </div>
 </section>
 
 <section id="t-app" hidden>
-<h2>应用题</h2>
+<h2>一句话总览</h2>
 <div class="card">
-  <p class="todo">这个 Tab 的内容还没建。它会包含：工程、浓度、行程、比例与整数解四条主线，以及"设总量为 1""只算溶质""先定速度比""盯整除性"四个起手式。</p>
-  <p style="margin-bottom:0">已有的材料：<br>
-  <a href="考点识别.html">考点识别页</a>的 M1 应用题·比例与速率（10 题）+ M2 集合与计数（10 题），每题带逐项错因和基本功公式。</p>
+  <p style="margin:0 0 8px">应用题只有四个入口：<em>工程设总量 $1$</em>、<em>浓度只算溶质</em>、<em>行程先定速度比</em>、<em>利润把售价写成进价乘系数</em>。所有题都走同一套动作：设未知量 → 找等量关系 → 列式 → 代回原题验一句。</p>
+  <div class="key">判据：看到「提高了 / 提高到」「倒出再加满」「相遇后继续走」「人数是比例」这四种说法，先停一秒——它们分别决定乘 $1.25$ 还是变成 $0.25$、溶液是否始终满、速度比从哪来、以及分母的倍数约束。</div>
+</div>
+
+<h2>公式总表</h2>
+<div class="card">
+  <h3>工程（含变率）</h3>
+  <div class="fx"><div class="fxname">效率与总量</div>
+  <div class="fxeq">效率 $\times$ 时间 $=$ 总量；总量设为 $1$ 时，效率 $=\dfrac{1}{t}$</div>
+  <div class="fxuse">工程题第一笔：把整项工程设成 $1$，别设具体工程量</div></div>
+<div class="fx"><div class="fxname">合作效率</div>
+  <div class="fxeq">$\dfrac{1}{t_1}+\dfrac{1}{t_2}$</div>
+  <div class="fxuse">两人同时做，效率直接相加</div></div>
+<div class="fx"><div class="fxname">合作时间</div>
+  <div class="fxeq">$t=\dfrac{t_1t_2}{t_1+t_2}$</div>
+  <div class="fxuse">两人合做整项工程；不是 $\dfrac{t_1+t_2}{2}$</div></div>
+<div class="fx"><div class="fxname">先做后合作</div>
+  <div class="fxeq">剩余 $1-\dfrac{a}{t_1}$，还需 $\dfrac{1-a/t_1}{1/t_1+1/t_2}$</div>
+  <div class="fxuse">甲先做 $a$ 天、乙再加入；先扣已做量，再除以合作效率</div></div>
+<div class="fx"><div class="fxname">提速</div>
+  <div class="fxeq">效率提高 $x\%$ 后，同量工作所需时间 $t'=\dfrac{t}{1+x\%}$</div>
+  <div class="fxuse">「提高了」是乘 $(1+x\%)$；「提高到」是直接取 $x\%$</div></div>
+<div class="fx"><div class="fxname">变率（牛吃草）</div>
+  <div class="fxeq">$M+gt=Nt$</div>
+  <div class="fxuse">$M$ 原有量、$g$ 每期增长、$N$ 每期消耗；先用两组数据解出 $M,g$，再算所求</div></div>
+
+  <h3>浓度</h3>
+  <div class="fx"><div class="fxname">定义</div>
+  <div class="fxeq">$C=\dfrac{\text{溶质}}{\text{溶液}}$</div>
+  <div class="fxuse">所有浓度题只盯分子；溶液量通常回到满</div></div>
+<div class="fx"><div class="fxname">加水稀释</div>
+  <div class="fxeq">$C'=\dfrac{Cm}{m+m_0}$</div>
+  <div class="fxuse">溶质不变，分母变大；$m_0$ 是加进去的水</div></div>
+<div class="fx"><div class="fxname">蒸发</div>
+  <div class="fxeq">$C'=\dfrac{Cm}{m-m_0}$</div>
+  <div class="fxuse">溶质不变，分母变小；$m_0$ 是蒸发掉的水</div></div>
+<div class="fx"><div class="fxname">倒出再加满</div>
+  <div class="fxeq">$C_n=C_0\left(1-\dfrac{a}{V}\right)^n$</div>
+  <div class="fxuse">每次倒出 $a$、加满到 $V$，溶质乘同一个系数 $1-\frac{a}{V}$</div></div>
+<div class="fx"><div class="fxname">混合与等量交换</div>
+  <div class="fxeq">$C=\dfrac{C_1m_1+C_2m_2}{m_1+m_2}$</div>
+  <div class="fxuse">先把两边溶质相加，再除以总质量；交换后两边浓度相等时直接套</div></div>
+
+  <h3>行程与利润</h3>
+  <div class="fx"><div class="fxname">相遇</div>
+  <div class="fxeq">$s=(v_1+v_2)t$</div>
+  <div class="fxuse">相向而行；$s$ 是两人出发时的距离</div></div>
+<div class="fx"><div class="fxname">追及</div>
+  <div class="fxeq">$s=(v_1-v_2)t$</div>
+  <div class="fxuse">同向而行；$s$ 是追及开始时领先的距离</div></div>
+<div class="fx"><div class="fxname">速度比</div>
+  <div class="fxeq">$\dfrac{v_1}{v_2}=\dfrac{s_1}{s_2}$（同时间）</div>
+  <div class="fxuse">相遇点把全程切成两段，两段路程之比就是速度之比</div></div>
+<div class="fx"><div class="fxname">利润与利润率</div>
+  <div class="fxeq">利润 $=$ 售价 $-$ 进价；利润率 $=\dfrac{\text{售价}-\text{进价}}{\text{进价}}$</div>
+  <div class="fxuse">利润率的分母永远是进价，不是售价</div></div>
+<div class="fx"><div class="fxname">折扣与提价</div>
+  <div class="fxeq">售价 $=$ 标价 $\times 0.1b$；提价 $a\%$ 再打 $b$ 折：售价 $=$ 进价 $(1+a\%)\times 0.1b$</div>
+  <div class="fxuse">$8$ 折是乘 $0.8$，不是乘 $0.2$；折扣乘在标价上</div></div>
+</div>
+
+<h2>规律：应用题只有四步，难在翻译</h2>
+<div class="card">
+  <ol class="rule">
+    <li><em>应用题不是算术题，是翻译题。</em>先把「谁等于谁」写成一条等式，再动数字。写不出等式，说明单位还没统一，或者总量没设对。</li>
+    <li><em>变率题必须两个未知数。</em>牛吃草要「原有量 + 每天生长」，工程提速要「已做量 + 新效率」，多次相遇要「第一次相遇点 + 提速后的时间」。只设一个未知数，这类题一定解不出来。</li>
+    <li><em>比例题先看分母。</em>人数是 $11$ 的倍数、$23$ 的倍数，整除性比方程更硬；试出一组解后，必须确认解唯一，否则条件不充分。</li>
+    <li><em>利润率和浓度只有一个基准。</em>利润率除以进价，浓度除以溶液。基准换了，答案就对不上——这是这两类题最常见的失分点。</li>
+  </ol>
+</div>
+
+<h2>考点清单（5 类）</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">① 工程（含变率）</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">「单独完成需几天」「合作」「先做几天再提速 / 再有人加入」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">总量设 $1$，写出效率 $\frac{1}{t}$；变率题再定「原有量 + 每期增量」两个未知数</span></div></div>
+  <div class="kt"><div class="kt-t">② 浓度</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">「倒出再加满」「加水 / 蒸发」「两杯混合或互换」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">只算溶质，溶液量按「满 / 总质量」处理，不去算体积变化</span></div></div>
+  <div class="kt"><div class="kt-t">③ 行程</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">「相向」「同向追及」「相遇后继续走」「给速度比」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">画线段图，用相遇点定速度比；提速只乘给提速的那一方</span></div></div>
+  <div class="kt"><div class="kt-t">④ 比例与整数解</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">「人数比」「件数比」「条件充分性问能否确定」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">把比写成分母的倍数，列不定方程，试解并验唯一</span></div></div>
+  <div class="kt"><div class="kt-t">⑤ 利润与折扣</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">「进价」「标价」「打几折」「利润率」「先提价再打折」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">先写售价 $=$ 进价 $\times$（$1+$利润率），再把折扣乘到标价上</span></div></div>
+</div>
+
+<h2>六个坑</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">① 「提高了」当成「提高到」</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">原效率 $\frac{1}{25}$，效率提高 $25\%$，直接把新效率写成 $\frac{0.25}{25}$</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">提高是乘 $1.25$，提高到才是取 $0.25$；读题时把这个词圈出来</span></div></div>
+  <div class="kt"><div class="kt-t">② 合作时间当算术平均</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">甲 $12$ 天、乙 $24$ 天，合作时间写成 $(12+24)\div2=18$ 天</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">合作是效率相加、时间取倒数：$\frac{12\times24}{12+24}=8$ 天</span></div></div>
+  <div class="kt"><div class="kt-t">③ 倒出加满去算溶液体积</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">倒出 $\frac13$ 加满，去算「溶液少了多少、又多了多少」</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">溶液始终是满的，只有溶质乘系数；倒出再补满，浓度乘 $(1-\frac13)$</span></div></div>
+  <div class="kt"><div class="kt-t">④ 利润率拿售价当分母</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">进价 $200$、售价 $240$，利润率写成 $40\div240$</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">利润率的分母固定是进价：$40\div200=20\%$</span></div></div>
+  <div class="kt"><div class="kt-t">⑤ 变率题只设一个未知数</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">牛吃草只算「草够吃多少天」，没设每天新长多少；或提速题把两边速度都乘 $1.21$</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">先写 $M+gt=Nt$ 两个方程解出 $M,g$；提速只作用在被提速的一方</span></div></div>
+  <div class="kt"><div class="kt-t">⑥ 比例题试出解不验唯一</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">$11x+23y=90$ 试出 $x=4,y=2$ 就停，没确认还有没有别的正整数解</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">试完后写一句「其余 $y$ 值均不整除」，唯一性才是条件充分性的依据</span></div></div>
+</div>
+
+<h2>分级样例题（6 道，先自己算）</h2>
+<div class="card">
+  <div class="tagline"><span class="tag g">送分</span><span class="tag">P1</span></div>
+  <div class="q"><div class="stem">甲单独完成一项工程需 $12$ 天，乙单独完成需 $24$ 天。两人合作，需几天完成？</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$8$ 天。<br>
+      总量设 $1$，甲效率 $\dfrac{1}{12}$、乙效率 $\dfrac{1}{24}$，合作效率 $\dfrac{1}{12}+\dfrac{1}{24}=\dfrac{1}{8}$，所以 $1\div\dfrac{1}{8}=8$ 天。<br>
+      <span class="mut">核对：$8\times\dfrac{1}{12}+8\times\dfrac{1}{24}=\dfrac{2}{3}+\dfrac{1}{3}=1$。合作时间不是 $(12+24)\div2=18$ 天。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag g">送分</span><span class="tag">P2</span></div>
+  <div class="q"><div class="stem">某商品进价 $200$ 元，标价 $300$ 元，按标价 $8$ 折出售，利润率是多少？</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$20\%$。<br>
+      售价 $=300\times0.8=240$ 元，利润 $=240-200=40$ 元，利润率 $=40\div200=20\%$。<br>
+      <span class="mut">核对：$300\times0.8=240$；$240-200=40$；$40\div200=0.2$。分母是进价 $200$，不是标价 $300$，也不是售价 $240$。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag r">易错</span><span class="tag">P3</span></div>
+  <div class="q"><div class="stem">一瓶酒精溶液装满，倒出 $\dfrac14$ 后加满水，再倒出 $\dfrac14$ 后加满水，此时浓度为 $45\%$。原溶液的浓度是多少？</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$80\%$。<br>
+      每次倒出 $\dfrac14$ 再加满，溶质乘 $\dfrac34$。设原浓度 $C_0$，两次后 $C_0\left(\dfrac34\right)^2=45\%$，所以 $C_0=45\%\times\dfrac{16}{9}=80\%$。<br>
+      <span class="mut">核对：$80\%\times\dfrac{9}{16}=45\%$。溶液每次加满，体积始终是 $1$ 瓶，不用算体积变化；错在去算「溶液少了多少」就会把系数用反。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag r">易错</span><span class="tag">P4</span></div>
+  <div class="q"><div class="stem">A、B 两地相距 $120$ 千米，甲从 A 地以 $15$ 千米/小时、乙从 B 地以 $10$ 千米/小时同时相向出发，相遇后继续前进。甲到达 B 地时，乙距 A 地还有多少千米？</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$40$ 千米。<br>
+      相遇时间 $120\div(15+10)=4.8$ 小时，甲走了 $15\times4.8=72$ 千米，剩 $48$ 千米，还需 $48\div15=3.2$ 小时；甲到 B 时共 $8$ 小时，乙走了 $10\times8=80$ 千米，距 A 还有 $120-80=40$ 千米。<br>
+      <span class="mut">核对：$4.8+3.2=8$；$10\times8=80$；$120-80=40$。相遇点把全程分成 $72$ 与 $48$，速度比 $15:10=3:2$ 正好对上；相遇后乙只走了 $32$ 千米。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag">难</span><span class="tag">P5</span></div>
+  <div class="q"><div class="stem">甲容器有 $300$ 克浓度为 $20\%$ 的盐水，乙容器有 $200$ 克浓度为 $45\%$ 的盐水。从两容器各取出多少克互换，才能使两容器浓度相同？</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$120$ 克。<br>
+      先求最终浓度：总溶质 $300\times20\%+200\times45\%=60+90=150$ 克，总质量 $500$ 克，最终浓度 $150\div500=30\%$。设从甲取 $x$ 克换到乙，则甲中溶质为 $60+0.25x$，令 $\dfrac{60+0.25x}{300}=30\%$，得 $x=120$。<br>
+      <span class="mut">核对：甲 $90\div300=30\%$；乙 $90-0.45\times120+0.2\times120=60$，$60\div200=30\%$。交换后两边质量仍是 $300$ 与 $200$，只有溶质在换。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag">难</span><span class="tag">P6</span></div>
+  <div class="q"><div class="stem">一片牧场每天匀速长草。可供 $10$ 头牛吃 $20$ 天，或供 $15$ 头牛吃 $10$ 天。供 $25$ 头牛吃几天？</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$5$ 天。<br>
+      设原有草量 $M$、每天新长 $g$，每头牛每天吃 $1$ 份。由「$10$ 头吃 $20$ 天」得 $M+20g=200$，由「$15$ 头吃 $10$ 天」得 $M+10g=150$，相减得 $g=5$、$M=100$。供 $25$ 头牛吃 $t$ 天：$100+5t=25t$，得 $t=5$。<br>
+      <span class="mut">核对：$100+20\times5=200=10\times20$；$100+10\times5=150=15\times10$；$100+5\times5=125=25\times5$。只设一个未知数会卡住，必须先解出生长速度 $g=5$。</span>
+    </div></details>
+  </div>
+</div>
+
+<h2>真题对照：2026 管综里这一类考了几道</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">第 1 题 · 工程 · 档位 A · 答案 E</div>
+    <div class="kt-q">计划 $25$ 天完成；生产 $5$ 天后效率提高 $25\%$，问完成这批产品还需多少天。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">总量设 $1$，前 $5$ 天做了 $\dfrac{5}{25}=\dfrac15$，剩 $\dfrac45$；新效率 $\dfrac{1.25}{25}=\dfrac{1}{20}$，还需 $\dfrac45\div\dfrac{1}{20}=16$ 天。解析算得 $16$ 天。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式「提速」+ 坑①「提高 / 提高到」</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 2 题 · 浓度 · 档位 A · 答案 D</div>
+    <div class="kt-q">倒出 $\dfrac13$ 瓶后加满水，再倒出 $\dfrac13$ 瓶后加满水，得到 $24\%$ 的酒精溶液，求原浓度。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">每次「倒出再加满」溶质乘 $\dfrac23$，两次后 $C\left(\dfrac23\right)^2=24\%$，所以 $C=54\%$。解析算得 $54\%$。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式「倒出再加满」+ 坑③「去算溶液体积」</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 10 题 · 行程 · 档位 A · 答案 D</div>
+    <div class="kt-q">甲、乙相向而行，甲走 $50$ 千米后相遇；之后甲提速 $21\%$、乙不变，同时到达对方出发点，求全程。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">相遇时 $\dfrac{v_{\text{甲}}}{v_{\text{乙}}}=\dfrac{50}{D-50}$；之后甲剩 $D-50$、乙剩 $50$，同时到达 $\dfrac{u}{50}=\dfrac{1.21\times50}{u}$，$u=55$，$D=105$。解析算得 $105$ 千米。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式「速度比」「相遇」+ 坑⑤「提速只作用一方」</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 16 题 · 条件充分性 · 比例与整数解 · 档位 B · 答案 C</div>
+    <div class="kt-q">A、B 两班共 $90$ 人。条件：(1) A 班男女比 $5:6$；(2) B 班男女比 $12:11$。能否确定全体男女比。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">A 班人数是 $11$ 的倍数、B 班是 $23$ 的倍数，$11x+23y=90$ 唯一正整数解 $x=4,y=2$，于是 $A=44$、$B=46$；男 $20+24=44$、女 $24+22=46$。两条件单独都缺班级人数，联合才够。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">考点④「比例与整数解」+ 坑⑥「试出解不验唯一」</span></div></div>
+
+  <div class="key">2026 卷数学部分，这四类各有 $1$ 道，共 <em>4 道</em>：第 1、2、10、16 题。另有第 13 题（容斥）与第 22 题（加权平均）也属应用题大类，但分别归到「容斥原理」「加权平均」两张卡，本页不重复。</div>
+</div>
+
+<h2>和知识库怎么搭</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">应用题总览</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Am-app">打开卡「应用题：先化成「同一单位」再动笔」</a></span></div></div>
+  <div class="kt"><div class="kt-t">工程问题</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Aengineering">打开卡「工程问题：设总量为 1」</a></span></div></div>
+  <div class="kt"><div class="kt-t">浓度题</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Aconcentration">打开卡「浓度题：永远只算溶质」</a></span></div></div>
+  <div class="kt"><div class="kt-t">行程相遇</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Ameeting">打开卡「行程相遇：先定速度比，再用「同时到达」」</a></span></div></div>
+  <div class="kt"><div class="kt-t">比例与整数解</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Aratio-integer">打开卡「比例与整数解：整除性是隐藏条件」</a></span></div></div>
+  <div class="key">这里的每类考点与知识库用同一套 id 对齐：工程、浓度、行程、比例各有一张卡，卡里再挂真题和母题。做题卡住时先回卡看「唯一入口」，不要在本页和知识库之间重复找同一句话。</div>
+</div>
+
+<h2>怎么用这一页</h2>
+<div class="card">
+  <ol class="rule">
+    <li>先背<em>四个入口</em>，不背公式：工程设总量 $1$、浓度只算溶质、行程先定速度比、利润写成进价乘系数。</li>
+    <li>再看<em>公式总表</em>，把三组里最容易混的各挑一条写在纸上：合作时间、倒出加满、利润率。</li>
+    <li>做六道样例题：P1、P2 应该 &lt; 40 秒；P3、P4 各 60 秒；P5、P6 各两分钟，重点是先写出两个未知数。</li>
+    <li>最后看<em>真题对照</em>，把第 1、2、10 题按本页起手式重做一遍，重点是对「提高 / 提高到」「只算溶质」「提速只作用一方」的判断。</li>
+  </ol>
 </div>
 </section>
 
@@ -600,12 +1046,241 @@ a{color:var(--accent)}
 </section>
 
 <section id="t-geo" hidden>
-<h2>几何 · 平面与立体</h2>
+<h2>一句话总览</h2>
 <div class="card">
-  <p class="todo">这个 Tab 的内容还没建。它会包含：平面几何的四把刀（相似、面积比、内切圆、交叉积）、立体几何的"数卦限"与"三切半径"、解析几何的点线距与定点。</p>
-  <p style="margin-bottom:0">已有的材料：<br>
-  <a href="图表解析.html">图表解析页</a>里有"正方体顶点在球心"和"梯形四块"两张图；<br>
-  <a href="考点识别.html">考点识别页</a>的 M3 平面几何（10 题）。</p>
+  <p style="margin:0 0 8px">几何部分的题只有三个动作：<em>割补</em>、<em>判球心</em>、<em>翻译成距离</em>。阴影面积不求全图，只求「能拼出来的那一块」；立体题先回答「球心在哪」再动笔；解析题看到根号下两个平方和，先把它读成「到某个定点的距离」。</p>
+  <div class="key">判据：拿到题先问三句——阴影能不能用「整体减空白」？球心在顶点、中心还是底心？这个代数式能不能读成距离或定点？三句里答上一句，公式就定了。</div>
+</div>
+
+<h2>公式总表</h2>
+<div class="card">
+  <h3>平面几何</h3>
+  <div class="fx"><div class="fxname">三角形面积</div>
+  <div class="fxeq">$S=\dfrac{1}{2}ah=\dfrac{1}{2}ab\sin C$</div>
+  <div class="fxuse">给了底和高，或给了两边及夹角</div></div>
+  <div class="fx"><div class="fxname">扇形与弧长</div>
+  <div class="fxeq">$l=r\theta,\quad S_{\text{扇}}=\dfrac{1}{2}lr=\dfrac{1}{2}r^2\theta$（$\theta$ 用弧度）</div>
+  <div class="fxuse">阴影里出现圆弧、圆的一部分</div></div>
+  <div class="fx"><div class="fxname">圆与正方形的面积比</div>
+  <div class="fxeq">圆内切于正方形：$\dfrac{\pi}{4}\approx0.785$；正方形内接于圆：$\dfrac{2}{\pi}\approx0.637$</div>
+  <div class="fxuse">先分清「谁在谁里面」，两个数方向相反，一个大一个小</div></div>
+  <div class="fx"><div class="fxname">等积变形</div>
+  <div class="fxeq">同底等高，换顶点面积不变</div>
+  <div class="fxuse">三角形顶点可以沿平行线平移，把难算的面积挪成好算的</div></div>
+  <div class="fx"><div class="fxname">相似比</div>
+  <div class="fxeq">$\dfrac{S_2}{S_1}=k^2,\quad \dfrac{V_2}{V_1}=k^3$</div>
+  <div class="fxuse">放大缩小、相似图形、同一形状换尺寸</div></div>
+
+  <h3>立体几何</h3>
+  <div class="fx"><div class="fxname">球的体积与表面积</div>
+  <div class="fxeq">$V=\dfrac{4}{3}\pi R^3,\quad S=4\pi R^2$</div>
+  <div class="fxuse">一切球题的地基，先写这一条再谈别的</div></div>
+  <div class="fx"><div class="fxname">柱与锥</div>
+  <div class="fxeq">$V_{\text{柱}}=Sh,\quad V_{\text{锥}}=\dfrac{1}{3}Sh$</div>
+  <div class="fxuse">先找底面积和高；锥永远比同底同高的柱少三分之二</div></div>
+  <div class="fx"><div class="fxname">正方体三切</div>
+  <div class="fxeq">$r_{\text{内切}}=\dfrac{a}{2},\quad r_{\text{棱切}}=\dfrac{\sqrt{2}}{2}a,\quad r_{\text{外接}}=\dfrac{\sqrt{3}}{2}a$</div>
+  <div class="fxuse">分子依次 $1,\sqrt{2},\sqrt{3}$，分母永远是 $2$；比大小靠这三个数</div></div>
+  <div class="fx"><div class="fxname">卦限 $1/8$ 球</div>
+  <div class="fxeq">球心在正方体顶点：球在正方体内的部分 $=\dfrac{1}{8}\cdot\dfrac{4}{3}\pi R^3=\dfrac{\pi R^3}{6}$</div>
+  <div class="fxuse">先写死一句「球心在顶点」，三个过球心的坐标平面把球切成 $8$ 块</div></div>
+  <div class="fx"><div class="fxname">半球</div>
+  <div class="fxeq">球心在圆柱底面圆心：球在圆柱内的部分 $=\dfrac{1}{2}\cdot\dfrac{4}{3}\pi R^3=\dfrac{2\pi R^3}{3}$</div>
+  <div class="fxuse">先写死一句「球心在底心，不在柱心」；换个球心位置答案就变了</div></div>
+
+  <h3>解析几何入门</h3>
+  <div class="fx"><div class="fxname">两点距离</div>
+  <div class="fxeq">$|PQ|=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}$</div>
+  <div class="fxuse">一切「翻译成距离」的起点</div></div>
+  <div class="fx"><div class="fxname">点到圆的最短 / 最长距离</div>
+  <div class="fxeq">圆心到点距离为 $d_0$：最短 $d_0-r$，最长 $d_0+r$</div>
+  <div class="fxuse">根号下两个平方和，再配上圆或圆盘的条件</div></div>
+  <div class="fx"><div class="fxname">点到直线距离</div>
+  <div class="fxeq">$d=\dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$</div>
+  <div class="fxuse">算弦长、判相切、比较半径</div></div>
+  <div class="fx"><div class="fxname">弦长</div>
+  <div class="fxeq">$|AB|=2\sqrt{r^2-d^2}$</div>
+  <div class="fxuse">已知弦长反求直线参数，或已知参数求弦长</div></div>
+  <div class="fx"><div class="fxname">抛物线两根</div>
+  <div class="fxeq">$y=ax^2+bx+c$：$x_1+x_2=-\dfrac{b}{a},\quad x_1x_2=\dfrac{c}{a}$</div>
+  <div class="fxuse">与坐标轴围面积、两根距离、判别式相关的题</div></div>
+  <div class="fx"><div class="fxname">含参直线找定点</div>
+  <div class="fxeq">$mx-y-2m+5=0\ \Longrightarrow\ m(x-2)+(5-y)=0$，恒过 $(2,5)$</div>
+  <div class="fxuse">含 $m$ 的直线先找定点，再谈弦长，比直接套距离公式快</div></div>
+</div>
+
+<h2>规律：几何题的难只在三个判断</h2>
+<div class="card">
+  <ol class="rule">
+    <li><em>面积不求全图，只求能拼出来的那一块。</em>阴影题只有三条路：割补成几块能算的、整体减空白、同底等高换顶点。三条路都走不通，才是公式本身没记对。</li>
+    <li><em>球题先判球心，再套公式。</em>球心在顶点是 $1/8$ 球，在正方体中心要拿 $\dfrac{\sqrt{3}}{2}a$ 去比，在圆柱底心是半球。同一句「正方体与球」，球心位置差一个字，答案可以从 $1-\dfrac{\pi}{6}$ 变成 $0$。</li>
+    <li><em>解析几何先翻译，再硬算。</em>根号下两个平方和就是距离，含参数的直线先找定点。翻译对了，题从三分钟降到四十秒；不翻译，联立、判别式、韦达一路算到底还容易错。</li>
+    <li><em>比例只记比值，不记长度。</em>正四面体占正方体 $1/3$、内切球占正方体 $\dfrac{\pi}{6}$、圆方比 $\dfrac{\pi}{4}$ 与 $\dfrac{2}{\pi}$，这些与棱长无关，换尺寸不用重算。</li>
+  </ol>
+</div>
+
+<h2>考点清单（7 类）</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">① 阴影面积</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">正方形 + 圆弧、扇形拼块、问「阴影部分面积」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">先圈出阴影边界：能不能整体减空白？不能就割补成几块</span></div></div>
+  <div class="kt"><div class="kt-t">② 圆与正方形的面积比</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">圆内切于正方形、正方形内接于圆</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">先写 $\dfrac{\pi}{4}$ 还是 $\dfrac{2}{\pi}$：圆在内用前者，方在内用后者</span></div></div>
+  <div class="kt"><div class="kt-t">③ 正方体与球</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">正方体、球心、半径同时出现，问内外部分体积</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">写一句「球心在顶点 / 在中心」，再决定用卦限还是比 $\dfrac{\sqrt{3}}{2}a$</span></div></div>
+  <div class="kt"><div class="kt-t">④ 正四面体与正方体</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">正方体的四个不相邻顶点连成正四面体</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">总体积减四个角上的三棱锥，比例固定 $1/3$</span></div></div>
+  <div class="kt"><div class="kt-t">⑤ 距离翻译</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">根号下两个平方和，问取值范围、最值</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">写成到定点的距离，再用「圆心到定点 $\pm$ 半径」</span></div></div>
+  <div class="kt"><div class="kt-t">⑥ 直线与圆</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">弦长、直线被圆截得线段、含参数的直线</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">先找定点，再算圆心到直线距离 $d$，用 $2\sqrt{r^2-d^2}$</span></div></div>
+  <div class="kt"><div class="kt-t">⑦ 抛物线定系数</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">抛物线过已知点、与直线交于已知点</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">给了点就代点，解 $a,b$ 的方程组；别一上来就联立判别式</span></div></div>
+</div>
+
+<h2>六个坑</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">① 图丢了还硬猜阴影</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">只说「阴影部分」却没给图，或重排版把配图丢了</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">阴影边界说不清就跳过，不拿想象补图；能做只算有明确边界的那块</span></div></div>
+  <div class="kt"><div class="kt-t">② 球心位置没写死</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">「正方体与球」直接套 $1-\dfrac{\pi}{6}$，其实球心在中心</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">动笔第一句写「球心在顶点 / 中心 / 底心」，写完再选公式</span></div></div>
+  <div class="kt"><div class="kt-t">③ 两种 $1-\dfrac{\pi}{6}$ 混用</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">棱长 $1$ 的正方体挖内切球，与球心在顶点的卦限，答案都是 $1-\dfrac{\pi}{6}$</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">结果撞车不代表几何一样：一个球在车内（内切），一个球在车外（卦限），说清来源再写答案</span></div></div>
+  <div class="kt"><div class="kt-t">④ 同心球当成卦限题</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">棱长 $1$ 正方体、中心在球心、半径 $1$，问车外部分</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">先比 $\dfrac{\sqrt{3}}{2}\approx0.866$ 与 $1$：整个正方体都在球内，答案是 $0$</span></div></div>
+  <div class="kt"><div class="kt-t">⑤ $\dfrac{\pi}{4}$ 与 $\dfrac{2}{\pi}$ 记反</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">圆内切于正方形，写成 $\dfrac{2}{\pi}\approx0.637$</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">记方向：圆装得下就用 $\dfrac{\pi}{4}>0.7$；方装得下就用 $\dfrac{2}{\pi}&lt;0.7$</span></div></div>
+  <div class="kt"><div class="kt-t">⑥ 区间开闭、正负漏一半</div>
+    <div class="kt-r"><span class="k">长这样</span><span class="v">$x^2+y^2\le1$ 当 $\le$ 不存在，写成开区间；弦长题解出 $k^2$ 只写正根</span></div>
+    <div class="kt-r"><span class="k">怎么防</span><span class="v">条件带等号就含边界，写闭区间；$k^2=2$ 必写 $\pm\sqrt{2}$</span></div></div>
+</div>
+
+<h2>分级样例题（6 道，先自己算）</h2>
+<div class="card">
+  <div class="tagline"><span class="tag g">送分</span><span class="tag">G1</span></div>
+  <div class="q"><div class="stem">正方形边长为 $4$，圆内切于正方形，求四个角料的总面积。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$16-4\pi$。<br>
+      整体减空白：正方形面积 $4^2=16$；内切圆半径 $2$，面积 $\pi\cdot2^2=4\pi$；角料 $=16-4\pi$。<br>
+      <span class="mut">比例核对：角料占比 $1-\dfrac{\pi}{4}\approx0.215$，$16\times0.215\approx3.43$，与 $16-4\pi\approx3.43$ 一致。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag g">送分</span><span class="tag">G2</span></div>
+  <div class="q"><div class="stem">正方体棱长为 $2$，求它的内切球、棱切球、外接球的半径。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：内切 $1$，棱切 $\sqrt{2}$，外接 $\sqrt{3}$。<br>
+      三切公式 $\dfrac{a}{2},\ \dfrac{\sqrt{2}}{2}a,\ \dfrac{\sqrt{3}}{2}a$，代 $a=2$ 即得。<br>
+      <span class="mut">对照几何来源：内切球贴面（到面心 $\dfrac{a}{2}=1$）；棱切球贴棱（到棱中点，面对角线 $2\sqrt{2}$ 的一半 $\sqrt{2}$）；外接球过顶点（体对角线 $2\sqrt{3}$ 的一半 $\sqrt{3}$）。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag r">易错</span><span class="tag">G3</span></div>
+  <div class="q"><div class="stem">棱长为 $1$ 的正方体，另有一个以该正方体中心为球心、半径为 $1$ 的球。求正方体在球外部分的体积。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$0$。<br>
+      先判球心：球心在正方体中心，顶点到球心距离 $=\dfrac{\sqrt{3}}{2}\approx0.866&lt;1$，所以整个正方体都在球内，球外部分体积为 $0$。<br>
+      <span class="mut">这就是坑④：同一个「正方体 + 球」，球心在顶点时答案是 $1-\dfrac{\pi}{6}$，球心在中心时是 $0$。两条题就差「球心在哪」这一句。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag r">易错</span><span class="tag">G4</span></div>
+  <div class="q"><div class="stem">实数 $x$、$y$ 满足 $x^2+y^2\le1$，求 $\sqrt{(x-3)^2+(y-4)^2}$ 的取值范围。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$[4,6]$。<br>
+      翻译：根号就是点 $(x,y)$ 到定点 $(3,4)$ 的距离。定点到圆心 $(0,0)$ 的距离 $d_0=\sqrt{3^2+4^2}=5$，圆盘半径 $1$，所以距离范围 $[5-1,5+1]=[4,6]$。<br>
+      <span class="mut">开闭：条件是 $\le$，含边界，写闭区间。若换成圆 $x^2+y^2=1$，答案还是 $[4,6]$，但此时取等号的两点分别在连线与圆的交点上，要说得出来。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag">难</span><span class="tag">G5</span></div>
+  <div class="q"><div class="stem">正方体棱长为 $2$，取四个互不相邻的顶点连成正四面体，求这个正四面体的体积。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$\dfrac{8}{3}$。<br>
+      每个被切掉的角上三棱锥，三条棱都沿正方体棱、长 $2$，体积 $\dfrac{1}{6}\times2^3=\dfrac{4}{3}$；四个共 $\dfrac{16}{3}$。正方体体积 $8$，正四面体 $=8-\dfrac{16}{3}=\dfrac{8}{3}$。<br>
+      <span class="mut">比例核对：正四面体永远是正方体的 $\dfrac{1}{3}$，$8\times\dfrac{1}{3}=\dfrac{8}{3}$，与上面一致。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag">难</span><span class="tag">G6</span></div>
+  <div class="q"><div class="stem">直线 $y=x+k$ 与圆 $x^2+y^2=4$ 相交，截得的弦长为 $2\sqrt{3}$，求 $k$ 的值。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$k=\pm\sqrt{2}$。<br>
+      圆半径 $2$。直线写成 $x-y+k=0$，圆心到直线距离 $d=\dfrac{|k|}{\sqrt{2}}$。弦长 $2\sqrt{r^2-d^2}=2\sqrt{3}$，即 $4-\dfrac{k^2}{2}=3$，得 $k^2=2$，$k=\pm\sqrt{2}$。<br>
+      <span class="mut">两个值都要写；漏掉负根就是坑⑥。代回验算：$d=1$，弦长 $2\sqrt{4-1}=2\sqrt{3}$ ✓。</span>
+    </div></details>
+  </div>
+</div>
+
+<h2>真题对照：2026 管综里这一类考了几道</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">第 3 题 · 解析几何 · 档位 A · 答案 C</div>
+    <div class="kt-q">实数 $x$、$y$ 满足 $x^2+y^2\le1$，求 $\sqrt{(x-2)^2+y^2}$ 的取值范围。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">把根号读成到定点 $(2,0)$ 的距离，圆盘上最近 $2-1=1$、最远 $2+1=3$，答案 $[1,3]$。与样例题 G4 同一招，只换了定点。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式「点到圆的最短 / 最长距离」+ 考点⑤</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 5 题 · 解析几何（抛物线）· 档位 A · 答案 A</div>
+    <div class="kt-q">直线 $y=x$ 与抛物线 $y=ax^2+bx+1$ 的交点为 $(1,1)$、$(2,2)$，求系数。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">给了交点就代点：$a+b=0$、$2a+b=\dfrac{1}{2}$，相减得 $a=\dfrac{1}{2}$、$b=-\dfrac{1}{2}$。不要联立求判别式。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式「抛物线两根」+ 考点⑦</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 6 题 · 立体（球）· 档位 A · 答案 C</div>
+    <div class="kt-q">正方体一个顶点在球心，棱长 $1$，球半径 $1$，求正方体在球外部分的体积。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">球心在顶点，正方体只占一个卦限，球在内部分 $=\dfrac{1}{8}\cdot\dfrac{4}{3}\pi=\dfrac{\pi}{6}$，外部 $=1-\dfrac{\pi}{6}$。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式「卦限 $1/8$ 球」+ 坑②③</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 14 题 · 平面（阴影）· 档位 C · 答案 E</div>
+    <div class="kt-q">正方形 $ABCD$ 边长 $6$，正方形 $BEFG$ 边长 $4$，弧 $AC$ 以 $B$ 为圆心、$BC$ 为半径，求阴影面积。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">答案键 $E=9\pi$，即半径 $6$ 的四分之一圆 $\dfrac{1}{4}\pi\cdot6^2$。注意：这份重排版 PDF 的第 14 题配图丢失，阴影区域无法独立复核，只能取答案键。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式「扇形与弧长」+ 坑①（图缺失不硬猜）</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 23 题 · 条件充分性（抛物线与坐标轴围面积）· 档位 B · 答案 B</div>
+    <div class="kt-q">抛物线 $y=ax^2+bx+1$ 与坐标轴有 $3$ 个交点，问能否确定三角形面积。<br>（1）已知 $a$　（2）已知 $\dfrac{b^2-4a}{a^2}$</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">两根差满足 $|x_1-x_2|^2=\dfrac{b^2-4a}{a^2}$，面积 $S=\dfrac{1}{2}|x_1-x_2|\cdot1$，只依赖这一个量，所以（2）充分；（1）缺 $b$，不充分。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式「抛物线两根」+ 考点⑦</span></div></div>
+
+  <div class="kt"><div class="kt-t">第 25 题 · 条件充分性（直线过定点）· 档位 A · 答案 A</div>
+    <div class="kt-q">直线 $L:mx-y-2m+5=0$，问能否确定 $m$。<br>（1）被圆 $(x-3)^2+(y-4)^2=9$ 截得弦长 $6$　（2）被圆 $(x-2)^2+(y-5)^2=4$ 截得弦长 $4$</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">先找定点：$y=m(x-2)+5$ 恒过 $(2,5)$。（1）弦长 $6$ 就是直径，直线过圆心 $(3,4)$，得 $m=-1$ 唯一；（2）圆心正好是 $(2,5)$，弦长 $4$ 对任意 $m$ 都成立，定不出 $m$。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">公式「含参直线找定点」+「弦长」+ 考点⑥</span></div></div>
+
+  <div class="key">取材包里共 <em>9 条</em>真题记录，其中属于几何的是上面 <em>6 道</em>：第 3、5、6、14、23、25 题。另外三条（第 11 题概率、第 26 题支持、第 36 题结论推出）不是几何，不放进本页。六道里两道是解析几何、两道抛物线、一道立体球、一道平面阴影——所以这一类的重心在「翻译」和「判球心」，不在套面积公式。</div>
+</div>
+
+<h2>和知识库怎么搭</h2>
+<div class="card">
+  <p style="margin:0 0 8px">本页的每个动作都对应一张知识库卡片，卡里再挂真题和变式。点卡看细节，本页只负责把动作排成顺序。</p>
+  <div class="kt"><div class="kt-t">总入口：先找可用的那块面积</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Am-geo">打开卡「几何：先找「可用的那块面积」」</a></span></div></div>
+  <div class="kt"><div class="kt-t">正方体与球：数卦限</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Asolid-quadrant">打开卡「正方体与球：唯一动作是数卦限」</a></span></div></div>
+  <div class="kt"><div class="kt-t">正方体三切：$1,\sqrt{2},\sqrt{3}$</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Asolid-triple-tangent">打开卡「正方体三切：1、√2、√3」</a></span></div></div>
+  <div class="kt"><div class="kt-t">圆与正方形：方向相反的一对</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Acircle-square">打开卡「圆与正方形：π/4 与 2/π 方向相反」</a></span></div></div>
+  <div class="kt"><div class="kt-t">把代数式翻译成距离</div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Acircle-distance">打开卡「把代数式翻译成距离」</a></span></div></div>
+</div>
+
+<h2>怎么用这一页</h2>
+<div class="card">
+  <ol class="rule">
+    <li>先看<em>公式总表</em>，把三切半径、$\dfrac{\pi}{4}$ 与 $\dfrac{2}{\pi}$、弦长公式各抄一遍——这三条是这一块最常借的。</li>
+    <li>再看<em>六个坑</em>，重点读坑②③④：同一个「正方体与球」，球心位置不同，答案完全不同。</li>
+    <li>做六道样例题：G1、G2 应该 &lt; 40 秒；G3、G4 各 60 秒；G5 两分钟；G6 只写「距离 $d$、弦长 $2\sqrt{r^2-d^2}$」这两行。</li>
+    <li>最后看<em>真题对照</em>，把第 3、5、6 题按本页的「翻译 / 判球心 / 代点」重做一遍——重点是第一步的判断，不是最后的算术。</li>
+  </ol>
 </div>
 </section>
 
@@ -793,7 +1468,7 @@ a{color:var(--accent)}
     copyText('# 考点专题 · ' + (NAME[id] || '') + '\n\n' + mdOf(sec), this);
   };
   document.getElementById('copyAll').onclick = function(){
-    var parts = ['seq', 'setp'].map(function(k){
+    var parts = ['seq', 'alg', 'app', 'setp', 'geo'].map(function(k){
       var sec = document.getElementById('t-' + k);
       return sec ? '# 考点专题 · ' + NAME[k] + '\n\n' + mdOf(sec) : '';
     }).filter(Boolean);
