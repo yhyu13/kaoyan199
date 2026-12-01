@@ -31,10 +31,6 @@ h1{font-size:26px;line-height:1.3;margin:0;letter-spacing:.01em}
 h2{font-size:17px;margin:30px 0 12px;padding-top:12px;border-top:1px solid var(--line);
   display:flex;align-items:baseline;gap:8px}
 h2 small{font-weight:400;color:var(--mut);font-size:12.5px}
-.quick{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
-.quick a{ border:1px solid var(--line); background:var(--card); color:var(--fg);
-  border-radius:999px; padding:6px 15px; font-size:14px; text-decoration:none; }
-.quick a:hover{ border-color:var(--accent); color:var(--accent); }
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 a.card{display:block;text-decoration:none;color:inherit;background:var(--card);
   border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;
@@ -75,37 +71,27 @@ code{background:var(--chip);border:1px solid var(--line);border-radius:5px;
   <span class="days">距初试 48 天</span>
   <button class="tbtn" id="btnTheme">主题：跟随系统</button>
 </div>
-<p class="sub">入口按学习路径排好：先认题 → 读方法 → 每天做 → 再进写作与模考。<b>所有作答数据只存在你自己浏览器里</b>，服务器不收任何数据。</p>
-
-<nav class="quick" aria-label="直达链接">
-  <a href="quiz.html">刷题器</a>
-  <a href="kp.html">考点识别</a>
-  <a href="course.html">阅读版</a>
-  <a href="writing.html">写作讲义</a>
-  <a href="training.html">写作训练（58 题拼骨架）</a>
-  <a href="fill.html">写作填空（排序+选句）</a>
-  <a href="examples.html">例子库 + 攻坚技巧</a>
-  <a href="papers.html">写作全卷 · 六套精讲</a>
-  <a href="breakdown.html">写作拆解 · 82 步</a>
-  <a href="recall.html">2A/3A 认题 · 50 题</a>
-  <a href="kb/index.html">知识库</a>
-  <a href="daily/index.html">每日习题</a>
-  <a href="wrongbook.html">错题本</a>
-</nav>
+<p class="sub">入口：先认题、按专题、刷真题、读方法、查知识库、写作、每日习题。<b>所有作答数据只存在你自己浏览器里</b>，服务器不收任何数据。</p>
 
 <h2>主入口 <small>点进去就是完整功能</small></h2>
 <div class="cards">
   <a class="card" href="kp.html">
     <div class="k">00 · 先认题</div>
     <div class="t">考点识别训练 · 20 个必考点</div>
-    <div class="d">每题只给题干，<b>10 秒内点出考点</b>；<b>点对了才放行做题</b>——考场丢分多数不是算错，是没认出这是哪一类题。20 个考点（数学 10 + 逻辑 10），每题带「每个选项在想什么」的逐项错因。</div>
+    <div class="d">每题只给题干，10 秒内点出考点；点对了才放行做题。每题带「每个选项在想什么」的逐项错因，另有 20 个考点的公式总表。</div>
     <div class="go">开始识别训练 →</div>
   </a>
-  <a class="card" href="wrongbook.html">
-    <div class="k">回炉 · 先看错题</div>
-    <div class="t">错题本 · 一本收全部</div>
-    <div class="d">考点识别、刷题器、每日习题、写作训练里答错的题，全部汇到这一本。<b>答错自动进，也能手动加</b>；按艾宾浩斯 1/2/4/7/15 天复习，一键复制/导出全部题目，Agent 也能直接改数据文件。</div>
-    <div class="go">打开错题本 →</div>
+  <a class="card" href="topics.html">
+    <div class="k">00 · 按专题</div>
+    <div class="t">考点专题 · 一个 Tab 一个专题</div>
+    <div class="d">数列（等差/等比）与组合（球入盒全表 + 十个动作）已建完：公式总表、规律、考点、坑、6 道分级样例题、真题对照，并可深链到知识库对应卡。</div>
+    <div class="go">打开专题页 →</div>
+  </a>
+  <a class="card" href="charts.html">
+    <div class="k">00 · 换个看法</div>
+    <div class="t">图表解析 · 8 道难题</div>
+    <div class="d">韦达可行域、正方体 1/8 球、条件充分性判定路径、二次相遇、牛吃草、错排分布、削弱口径——每题一张内联 SVG，断网可看。</div>
+    <div class="go">打开图表解析 →</div>
   </a>
   <a class="card" href="quiz.html">
     <div class="k">01 · 刷题</div>
@@ -115,63 +101,27 @@ code{background:var(--chip);border:1px solid var(--line);border-radius:5px;
   </a>
   <a class="card" href="course.html">
     <div class="k">02 · 读方法</div>
-    <div class="t">阅读版 · 七件套</div>
-    <div class="d">现状体检与三档分层／作文怎么拿三类卷／题间隙 60 秒恢复／2026 中英四篇范文（四色起承转合）／<b>写作讲义两份 PPTX（可下载）</b>／AI 议题写作通解／考点库 44 个。</div>
+    <div class="t">阅读版 · 六件套</div>
+    <div class="d">现状体检与三档分层／作文怎么拿三类卷／题间隙 60 秒恢复／2026 中英四篇范文（四色起承转合）／AI 议题写作通解／考点库 44 个。</div>
     <div class="go">打开阅读版 →</div>
+  </a>
+  <a class="card" href="writing.html">
+    <div class="k">05 · 写作</div>
+    <div class="t">论证文与论说文</div>
+    <div class="d">论证文找漏洞，不提建议。论说文先定标题和材料类型。新增 8 道两日材料练习，做完显示解题路径。</div>
+    <div class="go">打开写作页 →</div>
+  </a>
+  <a class="card" href="kb/index.html">
+    <div class="k">04 · 沉淀</div>
+    <div class="t">习题知识库</div>
+    <div class="d">给别的 Agent 用的接入点。别处整理的通解、错因、资料链接按 JSONL 交进来，自动去重、自动生成可搜索的浏览页。当前条目数会在这里显示。</div>
+    <div class="go">打开知识库 →</div>
   </a>
   <a class="card" href="daily/index.html">
     <div class="k">03 · 每天做</div>
     <div class="t">本周每日习题</div>
     <div class="d">7 天 × 8 题 = 56 题。真题 + 母题 60 混排，每题带解析、与其他题双向链接。和刷题器同一套引擎，统计与错题集互通。</div>
     <div class="go">打开总览 →</div>
-  </a>
-  <a class="card" href="kb/index.html">
-    <div class="k">04 · 沉淀</div>
-    <div class="t">知识库 · 双链与专栏</div>
-    <div class="d">手记、44 个考点、55 道真题在同一张图谱里。正文写 <code>[[判别式]]</code> 就是一条边，详情页能看到「谁引用了我」和外链原句。DeepSeek 对话单独一栏：一次对话拆成若干条结论，原文折叠留底。</div>
-    <div class="go">打开知识库 →</div>
-  </a>
-  <a class="card" href="writing.html">
-    <div class="k">05 · 精读讲义</div>
-    <div class="t">写作讲义 · 两类卷</div>
-    <div class="d">论证有效性「找漏洞不提建议」与论说文「FTL 审题结构」两份 PPTX。来源是项目内书面方法与 11-14 写作串讲课件里已核对的画面，录课口播未逐字转写。</div>
-    <div class="go">打开写作讲义 →</div>
-  </a>
-  <a class="card" href="breakdown.html">
-    <div class="k">06 · 完整拆解</div>
-    <div class="t">写作拆解 · 6 套题 82 步 · 七栏</div>
-    <div class="d">论证文按〈引〉〈析〉〈评〉逐段拼，论说文按「观点→例子→回扣」逐段拼；另加六栏：引·析·评填空（材料原文+16 空）、考场规则（标题怎么写、第一句怎么写）、英译汉九个采分动作、小作文 8→9 的两个提分点、图表六句法。带 Easy Mode：开启后高亮题干关键句并给出「关键/秒杀/陷阱/考点」，但不显示答案。</div>
-    <div class="go">打开完整拆解 →</div>
-  </a>
-  <a class="card" href="fill.html">
-    <div class="k">07 · 拼段落</div>
-    <div class="t">写作填空 · 段落排序 + 段内选句</div>
-    <div class="d">四篇整篇范文，每篇两关：先把段落排回正确位置（段落库里混着两段提建议的、写读后感的），再把承上启下句、引句、因果句、隐喻句、收束句一个一个四选一填回去。每题都写清「为什么这一句放这儿不行」。</div>
-    <div class="go">开始填空 →</div>
-  </a>
-  <a class="card" href="papers.html">
-    <div class="k">08 · 全卷精讲</div>
-    <div class="t">写作全卷 · 论证 / 论说 / 翻译 / 英作文</div>
-    <div class="d">三套华章模拟卷，每套四部分：论证有效性分析（6 条漏洞逐条批改 + 600 字范文）、论说文（claim → 例子 → 回扣 + 700 字范文）、英译汉（逐句对照 + 采分点）、英语小作文（100 词）与大作文（150 词）。另附「你的标注」一栏：把卷面上的时间分配与逐句编号译成可执行的考场动作。</div>
-    <div class="go">打开全卷精讲 →</div>
-  </a>
-  <a class="card" href="training.html">
-    <div class="k">09 · 训练</div>
-    <div class="t">写作训练 · 论说文 → 论证文 → 英文</div>
-    <div class="d">58 道全选择题，答对一步填一句：论说文六步拼出 700 字大纲（标题/起/正/反/合/例证），论证文五步拼出「引析评」四段骨架，英文四步拼出起承转合句子。另附写作地图，把本项目所有写作文件按「什么时候用」排好。</div>
-    <div class="go">开始训练 →</div>
-  </a>
-  <a class="card" href="examples.html">
-    <div class="k">10 · 补弹药</div>
-    <div class="t">例子库 · 逻辑与条件充分性攻坚</div>
-    <div class="d">23 个能回正分论点的例子（历史 / 哲学 / AI / 企业社会各 5–6 个），每条给「事实 → 回扣句 → 反向用法 → 适配题目 → 别这么用」，另配 12 道按真题题型自拟的题目适配表。客观题部分是把 5 选 1 收成 2 选 1 的正向五步 + 逆向六条，以及条件充分性 A–E 的判定顺序与「哪五题该跳」。</div>
-    <div class="go">打开例子库 →</div>
-  </a>
-  <a class="card" href="recall.html">
-    <div class="k">11 · 模考训练</div>
-    <div class="t">2A / 3A 认题 · 50 题</div>
-    <div class="d">照「00 先认题」的做法：每道题先判断它属于哪个考点，选对了才放行看解析。2A 与 3A 各 25 题，考点池 16 个（20 必考点里的 10 个数学考点 + 两卷新增 6 个），题干公式用 LaTeX 渲染。</div>
-    <div class="go">开始认题 →</div>
   </a>
 </div>
 
