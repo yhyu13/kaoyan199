@@ -102,6 +102,16 @@ ol.rule li{margin:5px 0}
 .kt-r{display:flex;gap:9px;font-size:13.8px;margin:4px 0;align-items:flex-start}
 .kt-r .k{flex:0 0 4.6em;color:var(--mut);font-size:12.5px;padding-top:2px}
 .kt-r .v{flex:1;min-width:0;overflow-wrap:anywhere}
+
+.copybar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:-6px 0 14px}
+.ghost{border:1px solid var(--line);background:var(--card);color:var(--mut);
+  border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer}
+.ghost:hover{color:var(--accent);border-color:var(--accent)}
+.card{position:relative}
+.cbtn{position:absolute;top:9px;right:9px;font-size:11px;color:var(--mut);background:var(--chip);
+  border:1px solid var(--line);border-radius:999px;padding:2px 8px;cursor:pointer;opacity:.7;z-index:2}
+.cbtn:hover{opacity:1;color:var(--accent);border-color:var(--accent)}
+@media (max-width:380px){.cbtn{top:6px;right:6px;font-size:10.5px}}
 footer{margin-top:26px;color:var(--mut);font-size:12.5px;line-height:1.8}
 a{color:var(--accent)}
 </style>
@@ -117,6 +127,12 @@ a{color:var(--accent)}
   <button data-t="setp">集合 · 计数 · 概率</button>
   <button data-t="geo">几何</button>
 </nav>
+
+<div class="copybar">
+  <button class="ghost" id="copyTab" type="button">复制本页</button>
+  <button class="ghost" id="copyAll" type="button">复制全部专题</button>
+  <span class="mut" style="font-size:12px">复制出来是 Markdown，公式保留成 LaTeX</span>
+</div>
 
 <!-- ============================ 数列 ============================ -->
 <section id="t-seq">
@@ -604,9 +620,13 @@ a{color:var(--accent)}
 (function(){
   var tabs = document.getElementById('tabs');
   var btns = tabs.querySelectorAll('button');
+  var KEYS = ['seq','alg','app','setp','geo'];
+  var NAME = {seq:'数列（等差/等比）', alg:'绝对值与韦达', app:'应用题',
+              setp:'集合·计数·概率', geo:'几何'};
+
   function show(id){
     btns.forEach(function(b){ b.classList.toggle('on', b.dataset.t === id); });
-    ['seq','alg','app','setp','geo'].forEach(function(k){
+    KEYS.forEach(function(k){
       var s = document.getElementById('t-'+k);
       if (s) s.hidden = (k !== id);
     });
@@ -614,9 +634,178 @@ a{color:var(--accent)}
     window.scrollTo({top:0, behavior:'smooth'});
   }
   btns.forEach(function(b){ b.onclick = function(){ show(b.dataset.t); }; });
-  var h = (location.hash || '').replace('#','');
-  if (['seq','alg','app','setp','geo'].indexOf(h) >= 0) show(h);
+
+  /* ---------- 渲染前保留 TeX 原文 ---------- */
+  function markTex(root){
+    var re = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) {
+      if (n.nodeValue && n.nodeValue.indexOf('$') >= 0) nodes.push(n);
+    }
+    nodes.forEach(function(t){
+      var s = t.nodeValue;
+      re.lastIndex = 0;
+      if (!re.test(s)) return;
+      re.lastIndex = 0;
+      var frag = document.createDocumentFragment(), last = 0, m;
+      while ((m = re.exec(s))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+        var disp = m[1] !== undefined;
+        var tex = (disp ? m[1] : m[2]).trim();
+        var sp = document.createElement('span');
+        sp.className = 'tex';
+        sp.setAttribute('data-tex', tex);
+        if (disp) sp.setAttribute('data-display', '1');
+        sp.textContent = m[0];
+        frag.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+
+  /* ---------- DOM → Markdown ---------- */
+  function inlineOf(node){
+    var out = '';
+    for (var i = 0; i < node.childNodes.length; i++) {
+      var c = node.childNodes[i];
+      if (c.nodeType === 3) { out += c.nodeValue; }
+      else if (c.nodeType === 1) {
+        if (c.classList && c.classList.contains('cbtn')) { continue; }
+        if (c.classList && c.classList.contains('tex')) {
+          var t = c.getAttribute('data-tex') || '';
+          out += c.getAttribute('data-display') ? '$$' + t + '$$' : '$' + t + '$';
+        } else if (c.tagName === 'BR') { out += '\n'; }
+        else { out += inlineOf(c); }
+      }
+    }
+    return out.replace(/[ \t\u00a0]+/g, ' ').trim();
+  }
+
+  function tableMd(t){
+    var rows = [];
+    var head = Array.prototype.map.call(t.querySelectorAll('thead th'),
+      function(x){ return inlineOf(x).replace(/\|/g, '\\|'); });
+    if (head.length) {
+      rows.push('| ' + head.join(' | ') + ' |');
+      rows.push('|' + head.map(function(){ return '---'; }).join('|') + '|');
+    }
+    Array.prototype.forEach.call(t.querySelectorAll('tbody tr'), function(tr){
+      var cells = Array.prototype.map.call(tr.children,
+        function(td){ return inlineOf(td).replace(/\|/g, '\\|'); });
+      rows.push('| ' + cells.join(' | ') + ' |');
+    });
+    return rows.join('\n');
+  }
+
+  function mdOf(root){
+    var out = [];
+    function push(s){ s = (s || '').trim(); if (s) out.push(s); }
+    function walk(node){
+      Array.prototype.forEach.call(node.children, function(c){
+        var cl = c.classList || { contains: function(){ return false; } };
+        if (c.tagName === 'H2') { push('## ' + inlineOf(c)); }
+        else if (c.tagName === 'H3') { push('### ' + inlineOf(c)); }
+        else if (cl.contains('kt')) {
+          push('**' + inlineOf(c.querySelector('.kt-t')) + '**');
+          Array.prototype.forEach.call(c.querySelectorAll('.kt-r'), function(r){
+            var k = r.querySelector('.k'), v = r.querySelector('.v');
+            push(k && v ? '- ' + inlineOf(k) + '：' + inlineOf(v) : '- ' + inlineOf(r));
+          });
+        }
+        else if (cl.contains('fx')) {
+          push('**' + inlineOf(c.querySelector('.fxname')) + '**  ' +
+               inlineOf(c.querySelector('.fxeq')) +
+               (c.querySelector('.fxuse') ? '　（' + inlineOf(c.querySelector('.fxuse')) + '）' : ''));
+        }
+        else if (cl.contains('q')) {
+          push(inlineOf(c.querySelector('.stem')));
+          var body = c.querySelector('details.ans .body');
+          if (body) push('→ ' + inlineOf(body));
+        }
+        else if (cl.contains('tagline')) { push('【' + inlineOf(c).replace(/ /g, ' · ') + '】'); }
+        else if (cl.contains('key')) { push('> ' + inlineOf(c)); }
+        else if (cl.contains('figcap')) { push('*' + inlineOf(c) + '*'); }
+        else if (c.tagName === 'OL') {
+          Array.prototype.forEach.call(c.children, function(li, i){ push((i + 1) + '. ' + inlineOf(li)); });
+        }
+        else if (c.tagName === 'UL') {
+          Array.prototype.forEach.call(c.children, function(li){ push('- ' + inlineOf(li)); });
+        }
+        else if (c.tagName === 'TABLE') { push(tableMd(c)); }
+        else if (c.tagName === 'P') { push(inlineOf(c)); }
+        else if (c.tagName === 'DETAILS') { /* 由 .q 处理 */ }
+        else { walk(c); }
+      });
+    }
+    walk(root);
+    return out.join('\n\n');
+  }
+
+  /* ---------- 复制 ---------- */
+  function copyText(txt, btn){
+    txt = String(txt).replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n');
+    function done(){
+      if (!btn) return;
+      var old = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', old);
+      btn.textContent = '已复制 ✓';
+      setTimeout(function(){ btn.textContent = old; }, 1500);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  /* ---------- 注入按钮 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('section .card'), function(card){
+    var b = document.createElement('button');
+    b.className = 'cbtn';
+    b.type = 'button';
+    b.textContent = '复制';
+    b.onclick = function(e){
+      e.preventDefault(); e.stopPropagation();
+      copyText(mdOf(card), b);
+    };
+    card.appendChild(b);
+  });
+
+  function curTab(){
+    var on = tabs.querySelector('button.on');
+    return on ? on.dataset.t : 'seq';
+  }
+  document.getElementById('copyTab').onclick = function(){
+    var id = curTab(), sec = document.getElementById('t-' + id);
+    if (!sec) return;
+    copyText('# 考点专题 · ' + (NAME[id] || '') + '\n\n' + mdOf(sec), this);
+  };
+  document.getElementById('copyAll').onclick = function(){
+    var parts = ['seq', 'setp'].map(function(k){
+      var sec = document.getElementById('t-' + k);
+      return sec ? '# 考点专题 · ' + NAME[k] + '\n\n' + mdOf(sec) : '';
+    }).filter(Boolean);
+    copyText(parts.join('\n\n---\n\n'), this);
+  };
+
+  /* ---------- 启动 ---------- */
+  var h = (location.hash || '').replace('#', '');
+  if (KEYS.indexOf(h) >= 0) show(h);
+  markTex(document.querySelector('.wrap'));
   if (window.typesetMath) window.typesetMath(document.body);
 })();
 </script>
+
 </body></html>
