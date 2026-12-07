@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>全套模考总览 · 1A / 2A / 3A / 4A / EA / C 一站式大矩阵</title>
+<style>
+:root {
+  --bg: #f6f4ef; --fg: #1e211d; --mut: #6b7069; --line: #ddd8ce; --card: #fffdf8;
+  --accent: #2e6b4f; --ok: #2e6b4f; --warn: #a33f2e; --chip: #f0ece2;
+  --tag-1a: #2a5298; --tag-2a: #8e2de2; --tag-3a: #0083b0; --tag-4a: #e65100;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141613; --fg: #e9e7e1; --mut: #9aa09a; --line: #2c2f2a; --card: #1c1f1b;
+    --accent: #7fc9a2; --ok: #7fc9a2; --warn: #e0876f; --chip: #22261f;
+    --tag-1a: #4a90e2; --tag-2a: #ba68c8; --tag-3a: #4dd0e1; --tag-4a: #ff9800;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141613; --fg: #e9e7e1; --mut: #9aa09a; --line: #2c2f2a; --card: #1c1f1b;
+  --accent: #7fc9a2; --ok: #7fc9a2; --warn: #e0876f; --chip: #22261f;
+  --tag-1a: #4a90e2; --tag-2a: #ba68c8; --tag-3a: #4dd0e1; --tag-4a: #ff9800;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.8 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 22px 16px 90px; }
+
+.top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.back-link { color: var(--accent); text-decoration: none; font-size: 14.5px; font-weight: bold; }
+.theme-btn { border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+
+h1 { font-size: 25px; margin: 0 0 6px; line-height: 1.3; }
+.sub { color: var(--mut); font-size: 14.5px; margin: 0 0 22px; line-height: 1.6; }
+
+/* Quick Link Bar */
+.quick-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.quick-nav a { text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 999px; padding: 5px 14px; font-size: 13.5px; font-weight: 500; }
+.quick-nav a:hover, .quick-nav a.highlight { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Matrix Table */
+.matrix-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 26px; overflow-x: auto; }
+.matrix-card h2 { font-size: 17px; margin: 0 0 12px; color: var(--accent); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--mut); font-weight: 600; background: var(--chip); }
+tr:last-child td { border-bottom: none; }
+.badge { display: inline-block; font-size: 11.5px; padding: 2px 7px; border-radius: 4px; font-weight: bold; }
+.b-ok { background: #e8f5e9; color: #2e7d32; }
+.b-part { background: #fff8e1; color: #f57f17; }
+.b-wait { background: #ffebee; color: #c62828; }
+@media (prefers-color-scheme: dark) {
+  .b-ok { background: #1b5e20; color: #c8e6c9; }
+  .b-part { background: #e65100; color: #ffe0b2; }
+  .b-wait { background: #b71c1c; color: #ffcdd2; }
+}
+
+/* Paper Grid Cards */
+.grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.paper-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; transition: transform 0.2s, box-shadow 0.2s; }
+.paper-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+.p-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+.p-tag { font-size: 13px; font-weight: bold; color: #fff; padding: 3px 12px; border-radius: 6px; }
+.p-tag.t4a { background: var(--tag-4a); }
+.p-tag.t1a { background: var(--tag-1a); }
+.p-tag.t2a { background: var(--tag-2a); }
+.p-tag.t3a { background: var(--tag-3a); }
+.p-tag.tea { background: var(--accent); }
+.p-title { font-size: 20px; font-weight: bold; margin: 0; }
+
+.sub-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.sub-item { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.sub-item .s-name { font-size: 14px; font-weight: bold; color: var(--fg); margin-bottom: 4px; display: flex; justify-content: space-between; }
+.sub-item .s-desc { font-size: 12.5px; color: var(--mut); line-height: 1.5; }
+
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.action-btn { text-decoration: none; font-size: 14px; font-weight: bold; padding: 8px 16px; border-radius: 8px; background: var(--chip); color: var(--fg); border: 1px solid var(--line); display: inline-flex; align-items: center; gap: 6px; }
+.action-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.action-btn:hover { opacity: 0.9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top-bar">
+  <a href="入口.html" class="back-link">← 返回主入口</a>
+  <button class="theme-btn" onclick="toggleTheme()">切换主题</button>
+</div>
+
+<h1>全套模考总览 · 1A / 2A / 3A / 4A / EA / C</h1>
+<p class="sub">统一整合 1A、2A、3A、4A 及 EA/C 英语写作全部科目。每套试卷的数学、逻辑、中英文写作均建立独立档案，试题题干、推导过程、权威答案与高分范文全部在此一览无余。</p>
+
+<nav class="quick-nav">
+  <a href="#card-4a" class="highlight">直达 4A 模考</a>
+  <a href="#card-1a">直达 1A 模考</a>
+  <a href="#card-2a">直达 2A 模考</a>
+  <a href="#card-3a">直达 3A 模考</a>
+  <a href="#card-ea">直达 EA/C 英语写作</a>
+  <a href="写作全卷.html">写作全卷精讲</a>
+  <a href="认题训练.html">认题训练 (2A/3A)</a>
+  <a href="题库.html">全卷题库检索</a>
+</nav>
+
+<!-- Matrix Table -->
+<div class="matrix-card">
+  <h2>全卷科目完成度总览看板</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>卷别</th>
+        <th>数学 (25题)</th>
+        <th>逻辑 (30题)</th>
+        <th>中文写作 (56-57)</th>
+        <th>英语二写作与翻译 (EA)</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>4A 模考</b></td>
+        <td><span class="badge b-ok">18 题解析完成</span> <span class="badge b-part">缺第3/5页</span></td>
+        <td><span class="badge b-ok">20 题解析完成</span> <span class="badge b-part">缺10题</span></td>
+        <td><span class="badge b-ok">论效+论说 范文齐备</span></td>
+        <td><span class="badge b-wait">待补拍照片 (C/EA)</span></td>
+        <td><a href="模考4A.html" style="color:var(--accent);font-weight:bold;">进入 4A 专属页 →</a></td>
+      </tr>
+      <tr>
+        <td><b>1A 模考</b></td>
+        <td><span class="badge b-ok">20 题结构化</span> <span class="badge b-part">缺第4页5题</span></td>
+        <td><span class="badge b-ok">30 题结构化</span> <span class="badge b-part">8题圈选确定</span></td>
+        <td><span class="badge b-ok">两篇素材齐备</span></td>
+        <td><span class="badge b-ok">翻译+小作文+大作文齐备</span></td>
+        <td><a href="12-三套模拟卷写作全解.md" style="color:var(--accent);">查看 1A 详解</a></td>
+      </tr>
+      <tr>
+        <td><b>2A 模考</b></td>
+        <td><span class="badge b-ok">25 题全题位配校验</span></td>
+        <td><span class="badge b-ok">30 题全题位配校验</span></td>
+        <td><span class="badge b-ok">银发直播 + 产业迭代</span></td>
+        <td><span class="badge b-ok">阳光愧疚 + 求职信 + 城市因素</span></td>
+        <td><a href="模考2A.html" style="color:var(--accent);">进入 2A 档案</a></td>
+      </tr>
+      <tr>
+        <td><b>3A 模考</b></td>
+        <td><span class="badge b-ok">25 题全题位配校验</span></td>
+        <td><span class="badge b-ok">30 题全题位配校验</span></td>
+        <td><span class="badge b-ok">一人创业 + 园艺收敛</span></td>
+        <td><span class="badge b-ok">时间贫困 + 歌唱比赛 + 休闲图表</span></td>
+        <td><a href="认题训练.html" style="color:var(--accent);">进入 认题训练</a></td>
+      </tr>
+      <tr>
+        <td><b>EA / C 专项</b></td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
+        <td><span class="badge b-ok">三套翻译 + 3篇小作文 + 3篇大作文</span></td>
+        <td><a href="写作全卷.html" style="color:var(--accent);">进入 写作精讲</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="grid">
+
+  <!-- 4A Card -->
+  <div class="paper-card" id="card-4a" style="border-left: 4px solid var(--tag-4a);">
+    <div class="p-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="p-tag t4a">最新入库</span>
+        <h2 class="p-title">模考 4A · 综合能力全套试题与解析</h2>
+      </div>
+      <a href="模考4A.html" class="action-btn primary">进入 4A 专属试题与解析页 →</a>
+    </div>
+    <div class="sub-list">
+      <div class="sub-item">
+        <div class="s-name"><span>数学部分</span><span class="badge b-ok">18 题解析</span></div>
+        <div class="s-desc">包含问题求解 1–11 题与充分性 16–21 题。等比数列根号配对、质数三项模 3 判定、不等式平方定义域、零件镀锌表面积计算全套公式推导。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>逻辑部分</span><span class="badge b-ok">20 题解析</span></div>
+        <div class="s-desc">包含漏洞防御削弱、经济萧条结论推导、杨树发芽平行结构、围棋错位匹配、仓库 7 物资二部图、戏曲家二难推理等严谨推演。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>中文写作</span><span class="badge b-ok">56+57 双高分范文</span></div>
+        <div class="s-desc">56 题《全面上线 AI 降本增效》5 大缺陷剖析与范文；57 题《对标标杆与水土适配》破题立意、四段论骨架与范文。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>英文写作 (EA)</span><span class="badge b-wait">待补拍 (C卷)</span></div>
+        <div class="s-desc">4A 拍照目前主要覆盖综合能力试卷，英语二试卷待后续补拍照片后无缝回填。</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a href="模考4A.html" class="action-btn primary">📱 打开 4A 试题与解析卡片页</a>
+      <a href="写作全卷.html" class="action-btn">✍️ 打开写作全卷练 4A 写作</a>
+      <a href="_data/math4a.json" class="action-btn">📊 查看 math4a.json 数据</a>
+      <a href="_data/logic4a.json" class="action-btn">🔍 查看 logic4a.json 数据</a>
+    </div>
+  </div>
+
+  <!-- 1A Card -->
+  <div class="paper-card" id="card-1a" style="border-left: 4px solid var(--tag-1a);">
+    <div class="p-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="p-tag t1a">1A 模考</span>
+        <h2 class="p-title">模考 1A · 综合能力与英语二档案</h2>
+      </div>
+      <a href="12-三套模拟卷写作全解.md" class="action-btn">查看 1A 深度手记</a>
+    </div>
+    <div class="sub-list">
+      <div class="sub-item">
+        <div class="s-name"><span>数学部分</span><span class="badge b-part">20 题已录入</span></div>
+        <div class="s-desc">问题求解 1–15 题、充分性 21–25 题完整题干与选项；缺失第 4 页（16–20 题）。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>逻辑部分</span><span class="badge b-ok">30 题全录入</span></div>
+        <div class="s-desc">逻辑 26–55 题无缺号，圈选答案与多圈歧义详细登记在 note 中。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>中文写作</span><span class="badge b-ok">两篇已录入</span></div>
+        <div class="s-desc">第 19 页照片完整覆盖 56 题论效与 57 题论说文。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>英语二写作 (EA)</span><span class="badge b-ok">英译汉+小作文+大作文</span></div>
+        <div class="s-desc">Section III 英译汉（阳光愧疚与稀缺心态）、Section IV Part A 建议信（在华求职）、Part B 图表大作文（就业城市因素）。</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a href="12-三套模拟卷写作全解.md" class="action-btn primary">📖 查看 1A 中英文写作全解</a>
+      <a href="_data/math1a.json" class="action-btn">📊 math1a.json</a>
+      <a href="_data/logic1a.json" class="action-btn">🔍 logic1a.json</a>
+    </div>
+  </div>
+
+  <!-- 2A Card -->
+  <div class="paper-card" id="card-2a" style="border-left: 4px solid var(--tag-2a);">
+    <div class="p-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="p-tag t2a">2A 模考</span>
+        <h2 class="p-title">模考 2A · 管综 90 分冲刺档案</h2>
+      </div>
+      <a href="模考2A.html" class="action-btn primary">进入 2A 档案页 →</a>
+    </div>
+    <div class="sub-list">
+      <div class="sub-item">
+        <div class="s-name"><span>数学部分</span><span class="badge b-ok">25 题全题位</span></div>
+        <div class="s-desc">包含 2A-01 到 2A-25 题，配齐二次校验与穷举验算脚本，难度分层标定。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>逻辑部分</span><span class="badge b-ok">30 题全题位</span></div>
+        <div class="s-desc">分析推理 17 题模板套路、论证 5 题削弱加强精析、全套二审纠错机制。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>中文写作</span><span class="badge b-ok">银发直播 + 产业迭代</span></div>
+        <div class="s-desc">56 题《银发直播》概念偷换与连锁因果；57 题《产业迭代：顺势奔逐 vs 沉潜深耕》（与 2026 长期短期同题）。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>英语二写作 (EA)</span><span class="badge b-ok">Notice + 休闲图表</span></div>
+        <div class="s-desc">英译汉（时间贫困与亲近自然）、小作文 Notice（歌唱比赛）、大作文图表（短期休闲方式分布）。</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a href="模考2A.html" class="action-btn primary">📑 2A 非写作 90 分档案</a>
+      <a href="认题训练.html" class="action-btn">🎯 2A 认题训练</a>
+      <a href="写作全卷.html" class="action-btn">✍️ 卷 1 写作精析</a>
+    </div>
+  </div>
+
+  <!-- 3A Card -->
+  <div class="paper-card" id="card-3a" style="border-left: 4px solid var(--tag-3a);">
+    <div class="p-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="p-tag t3a">3A 模考</span>
+        <h2 class="p-title">模考 3A · 综合能力与英语二精解</h2>
+      </div>
+      <a href="认题训练.html" class="action-btn">进入 3A 认题 →</a>
+    </div>
+    <div class="sub-list">
+      <div class="sub-item">
+        <div class="s-name"><span>数学部分</span><span class="badge b-ok">25 题全题位</span></div>
+        <div class="s-desc">充分性 10 题按选项文本 100% 对齐校验，重点攻克第 17 题垂线平行、第 24 题球盒放法。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>逻辑部分</span><span class="badge b-ok">30 题全题位</span></div>
+        <div class="s-desc">第 41 题条件推理五步思维链（240 种穷举验证）、第 26 题网络安全建议类强度序。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>中文写作</span><span class="badge b-ok">一人创业 + 广纳众言</span></div>
+        <div class="s-desc">56 题《短视频替代读书》；57 题《广纳众言与自我之守》（AI 时代独立思考与审慎判断范本）。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>英语二写作 (EA)</span><span class="badge b-ok">辩论赛 Notice + 终身教育</span></div>
+        <div class="s-desc">英译汉（批判性思维）、小作文 Notice（双语辩论赛，避免签错名字）、大作文（终身教育 2.68 亿到 12.12 亿翻倍图表）。</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a href="认题训练.html" class="action-btn primary">🎯 3A 认题训练</a>
+      <a href="写作全卷.html" class="action-btn">✍️ 卷 2/3 写作精析</a>
+      <a href="题库.html" class="action-btn">📚 题库查 3A 试题</a>
+    </div>
+  </div>
+
+  <!-- EA / C Card -->
+  <div class="paper-card" id="card-ea" style="border-left: 4px solid var(--accent);">
+    <div class="p-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="p-tag tea">英语二专项</span>
+        <h2 class="p-title">EA / C · 英语二模考大作文与小作文专栏</h2>
+      </div>
+      <a href="写作全卷.html" class="action-btn primary">进入 英语写作专栏 →</a>
+    </div>
+    <div class="sub-list">
+      <div class="sub-item">
+        <div class="s-name"><span>英译汉（三卷精讲）</span><span class="badge b-ok">已解析</span></div>
+        <div class="s-desc">卷 1 阳光愧疚、卷 2 时间贫困、卷 3 批判性思维。逐句修饰拆解与成语化润色。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>小作文（书信与 Notice）</span><span class="badge b-ok">两类全齐</span></div>
+        <div class="s-desc">建议信 100 词结构（1 句开门+3 动作+1 结尾）；Notice 通告模板（标题/时间地点/资格/报名/署名）。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>大作文（图表万能模板）</span><span class="badge b-ok">三张图精解</span></div>
+        <div class="s-desc">柱状图、饼状图、折线图三类骨架。描述段禁出现 because，分析段严格双因果展开。</div>
+      </div>
+      <div class="sub-item">
+        <div class="s-name"><span>C 卷英语写作</span><span class="badge b-part">缺口待补</span></div>
+        <div class="s-desc">用户提示：C 卷英文写作部分若有缺失后续补拍，届时将直接并入本专栏。</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a href="写作全卷.html" class="action-btn primary">✍️ 查看写作全卷（中英四篇）</a>
+      <a href="12-三套模拟卷写作全解.md" class="action-btn">📖 查阅读作方法指南</a>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- wrap -->
+<script>
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("theme", next);
+}
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+</script>
+</body>
+</html>
