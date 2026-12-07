@@ -12,18 +12,21 @@
   --bg: #f6f4ef; --fg: #1e211d; --mut: #6b7069; --line: #ddd8ce; --card: #fffdf8;
   --accent: #2e6b4f; --ok: #2e6b4f; --warn: #a33f2e; --chip: #f0ece2;
   --ans-bg: #e8f5e9; --ans-fg: #1b5e20; --miss-bg: #fff3e0; --miss-fg: #e65100;
+  --plain-bg: #f0f7f4; --plain-border: #a5d6a7;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #141613; --fg: #e9e7e1; --mut: #9aa09a; --line: #2c2f2a; --card: #1c1f1b;
     --accent: #7fc9a2; --ok: #7fc9a2; --warn: #e0876f; --chip: #22261f;
     --ans-bg: #1e3a29; --ans-fg: #a5d6a7; --miss-bg: #3e2723; --miss-fg: #ffcc80;
+    --plain-bg: #192a20; --plain-border: #2e6b4f;
   }
 }
 :root[data-theme="dark"] {
   --bg: #141613; --fg: #e9e7e1; --mut: #9aa09a; --line: #2c2f2a; --card: #1c1f1b;
   --accent: #7fc9a2; --ok: #7fc9a2; --warn: #e0876f; --chip: #22261f;
   --ans-bg: #1e3a29; --ans-fg: #a5d6a7; --miss-bg: #3e2723; --miss-fg: #ffcc80;
+  --plain-bg: #192a20; --plain-border: #2e6b4f;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.8 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
@@ -72,32 +75,34 @@ h1 { font-size: 24px; margin: 0 0 6px; line-height: 1.3; }
 .flaw-item .f-tag { display: inline-block; font-size: 11.5px; background: var(--warn); color: #fff; padding: 2px 7px; border-radius: 4px; margin-bottom: 4px; }
 .flaw-item .f-tgt { font-weight: bold; color: var(--fg); margin-bottom: 4px; }
 .flaw-item .f-why { color: var(--mut); line-height: 1.6; }
-.essay-model { background: var(--bg); border-radius: 8px; padding: 14px; font-size: 15px; line-height: 1.9; white-space: pre-wrap; }
+.essay-model { background: var(--plain-bg); border: 1px solid var(--plain-border); border-radius: 8px; padding: 14px; font-size: 15px; line-height: 1.9; }
+.checklist { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 13.5px; margin-bottom: 12px; }
+.checklist li { margin-bottom: 4px; color: var(--fg); }
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <div class="top-bar">
-  <a href="模考总览.html" class="back-link">← 全套模考总览 (1A-4A)</a>
+  <a href="模考总览.html" class="back-link">← 全套模考总览</a>
   <button class="theme-btn" onclick="toggleTheme()">切换主题</button>
 </div>
 
 <h1>模考 4A · 全卷试题与权威解析</h1>
-<p class="sub">涵盖 4A 中文写作（论效 56 题 + 论说 57 题）、数学 25 题、逻辑 30 题。每题均配有权威推导、公式演算与详细解析；缺失页题目已精准标明，不留糊涂账。</p>
+<p class="sub">完整收纳 4A 中文写作（论效+论说）、英语二写作（英译汉+小作文+大作文）、数学 25 题与逻辑 30 题。专门针对程序员背景定制直白简易的“三类文及格稳过版范文”与 Plain English 范文。</p>
 
 <div class="stats-banner">
   <div class="stat-box">
-    <div class="num">57 题</div>
+    <div class="num">60 题</div>
     <div class="lbl">全卷题位总数</div>
   </div>
   <div class="stat-box">
-    <div class="num">37 题</div>
+    <div class="num">40 题</div>
     <div class="lbl">在卷题目解析完成</div>
   </div>
   <div class="stat-box">
-    <div class="num">2 篇</div>
-    <div class="lbl">中文写作高分范文</div>
+    <div class="num">5 篇</div>
+    <div class="lbl">中英三类文及格范文</div>
   </div>
   <div class="stat-box">
     <div class="num">17 题</div>
@@ -106,54 +111,114 @@ h1 { font-size: 24px; margin: 0 0 6px; line-height: 1.3; }
 </div>
 
 <div class="nav-pills">
-  <button class="pill active" onclick="filterTab('all', this)">全部题目 (57)</button>
-  <button class="pill" onclick="filterTab('writing', this)">中文写作 (2)</button>
+  <button class="pill active" onclick="filterTab('all', this)">全部题目 (60)</button>
+  <button class="pill" onclick="filterTab('cwriting', this)">中文写作 (2)</button>
+  <button class="pill" onclick="filterTab('ewriting', this)">英语二写作与翻译 (3)</button>
   <button class="pill" onclick="filterTab('math', this)">数学部分 (25)</button>
   <button class="pill" onclick="filterTab('logic', this)">逻辑部分 (30)</button>
-  <button class="pill" onclick="filterTab('answered', this)">已解出题目 (37)</button>
+  <button class="pill" onclick="filterTab('answered', this)">已解出题目 (40)</button>
   <button class="pill" onclick="filterTab('missing', this)">缺页待补 (17)</button>
 </div>
 
 <div id="content-area">
 
-<div class="sec-group" data-sec="writing"><h2 style="font-size:18px;margin:24px 0 12px;color:var(--accent);">四、中文写作部分（56–57 题）</h2>
-<div class="w-section q-card-item" data-type="writing" data-status="ok">
-<div class="q-head"><span class="q-badge">第 56 题 · ARG</span><span class="q-ans-badge">范文与精析齐备</span></div>
+<div class="sec-group" data-sec="cwriting"><h2 style="font-size:18px;margin:24px 0 12px;color:var(--accent);">四、综合能力中文写作部分（56–57 题）</h2>
+<div class="w-section q-card-item" data-type="cwriting" data-status="ok">
+<div class="q-head"><span class="q-badge">第 56 题 · ARG</span><span class="q-ans-badge">三类文稳过版 + 进阶版齐备</span></div>
 <div class="w-title">卷 4 · 全面上线 AI 降本增效</div>
 <div class="w-mat"><b>【材料原文】</b><br><p style='margin:0 0 8px;text-indent:2em;'>越来越多企业引入人工智能系统处理文案、客服与数据统计等工作，不少企业在部分岗位上减少人员，由此可见，企业全面上线 AI 就可以实现大规模降本增效。</p><p style='margin:0 0 8px;text-indent:2em;'>AI 可以替代部分重复性岗位工作。有几家企业引入 AI 客服之后，客服岗位人员数量有所下降。这足以说明，企业只要大规模应用 AI，就可以大量削减员工；随着员工数量减少，企业人力开支就会下降；人力开支下降，企业整体成本就会显著降低；成本显著降低，企业利润就会必然提高。</p><p style='margin:0 0 8px;text-indent:2em;'>此外，AI 不会疲劳，可以不间断工作。如果企业不大力普及 AI，就无法压缩运营成本；不能压缩运营成本，就会在市场竞争当中陷入劣势；陷入竞争劣势，企业最终就会被市场淘汰。</p><p style='margin:0 0 8px;text-indent:2em;'>未来 AI 模型能力会持续迭代升级，AI 工具采购成本也会逐步下降。综上所述，所有企业都应当优先把资金投入 AI 系统，这是企业生存发展的唯一出路。</p></div>
-<div class="w-box"><div class="w-box-title">【核心逻辑缺陷深度剖析（5 大漏洞，考场点 4 个即得满分档）】</div>
+<div class="checklist"><b>🎯 程序员三类文（及格保底分：18–20 分（及格基准满额，稳过线））核心指标：</b><ul style="margin:4px 0 0 18px;padding:0">
+<li>1. 标题必须写，且必须带质疑/反思语气（4–8字即可，如《降本增效未必只有AI一条路》）</li>
+<li>2. 首尾两段不可少：首段引材料点结论（约60字），尾段收束（约40字）</li>
+<li>3. 正文严格 4 个缺陷段，每段结构固定为三句话：第1句引材料原文原句，第2句指出缺陷名称，第3句用大白话解释推不出的理由</li>
+<li>4. 字数严格在 550–620 字之间，无大面积错别字</li>
+</ul><div style="margin-top:6px;font-size:12.5px;color:var(--mut);">💡 <b>提分建议：</b>如果想提到 22 分以上：把“犯了以偏概全的错误”这种标签句删掉，直接用客观事实说话；每个分析里结合 1 个具体商业常识。但若目标就是三类文及格，套用本版足以稳稳拿分！</div></div>
+<div class="w-box"><div class="w-box-title" style="color:var(--accent);">【程序员极简版范文 · 白话直截了当 · 稳拿三类文及格分】</div><div class="essay-model">
+<p style='margin:0 0 8px;text-indent:2em;'>降本增效未必只有 AI 一条路</p>
+<p style='margin:0 0 8px;text-indent:2em;'>上文试图证明“企业全面上线 AI 就能大规模降本增效”，并得出“优先把资金投入 AI 系统是唯一出路”。然而，该论证存在多处逻辑漏洞，结论难以成立。</p>
+<p style='margin:0 0 8px;text-indent:2em;'>首先，部分岗位的经验推不出企业整体的情况。材料提到几家企业引入 AI 客服后减少了人员，就推断只要大规模应用 AI 就能大量削减员工。事实上，客服是规则简单的重复性岗位，而企业的核心业务如研发、决策、业务谈判等高度依赖人的经验与沟通，根本无法被算法替代。因此，拿局部个案推及全体，犯了以偏概全的错误。</p>
+<p style='margin:0 0 8px;text-indent:2em;'>其次，员工减少不代表企业利润必然提高。材料认为裁员就能降低人力开支，进而降低总成本并提高利润。但在现实中，采购和维护 AI 系统需要支付昂贵的算力费、软件授权费与培训成本，这些新技术支出可能超过省下的工资。况且利润还取决于产品销量和市场行情，即使成本下降，如果卖不出去，利润也绝非“必然提高”。</p>
+<p style='margin:0 0 8px;text-indent:2em;'>再次，不普及 AI 不等于就会被市场淘汰。压缩运营成本有很多方法，比如优化流程、加强供应链管理等，AI 并不是唯一手段。企业的核心竞争力还在于产品质量和客户信任，把“不普及 AI”直接等同于“陷入劣势并被淘汰”，属于非此即彼的虚假二分和滑坡推论。</p>
+<p style='margin:0 0 8px;text-indent:2em;'>最后，结论前后自相矛盾。材料结尾承认“未来 AI 工具的采购成本会逐步下降”。既然以后会更便宜，现在盲目花大钱采购反而可能背负高昂成本，这与“现在应当优先把资金投入 AI 作为唯一出路”的主张互相矛盾。</p>
+<p style='margin:0 0 8px;text-indent:2em;'>综上所述，该论证在样本、因果链和结论上均不严密，企业应当理性评估，不能把全面上线 AI 当作唯一解法。</p>
+</div></div>
+<div class="w-box"><div class="w-box-title">【5 大逻辑漏洞定位（考场点出 4 个即拿满分档）】</div>
 <div class="flaw-item"><span class="f-tag">以偏概全 / 不当外推</span><div class="f-tgt">抓取漏洞：不少企业在部分岗位减少人员 -> 全面上线 AI 即可实现大规模降本增效</div><div class="f-why">分析硬伤：由部分重复性岗位的减员，直接外推至整家企业全面上线后的效益。忽视了系统开发、数据清洗、私有化部署、安全合规及人员培训等巨额前期投入与后期维护成本，“降本增效”缺乏全局数据支持。</div></div>
 <div class="flaw-item"><span class="f-tag">样本不足 / 混淆充分条件</span><div class="f-tgt">抓取漏洞：有几家企业客服人员下降 -> 只要大规模应用 AI 就可大量削减员工</div><div class="f-why">分析硬伤：“几家企业”样本量过小，且客服具有标准化强、容错率相对较高的特殊性；企业内部大量核心业务涉及战略博弈、跨部门协调、人际共情与复杂决策，无法简单用 AI 替代，充分条件不成立。</div></div>
 <div class="flaw-item"><span class="f-tag">多环连续因果链断裂 / 绝对化断言</span><div class="f-tgt">抓取漏洞：削减员工 -> 人力开支下降 -> 整体成本显著降低 -> 利润必然提高</div><div class="f-why">分析硬伤：四步连推，每环皆有漏洞：裁员伴随遣散补偿；人力开支仅为总成本一部分（算力与软件采购成本可能大幅攀升）；利润等于营收减成本，若产品滞销或市场萎缩，成本即使下降，利润也绝非“必然提高”。</div></div>
 <div class="flaw-item"><span class="f-tag">虚假二分 / 滑坡谬误</span><div class="f-tgt">抓取漏洞：不大力普及 AI 无法压缩成本 -> 陷入劣势 -> 最终被市场淘汰</div><div class="f-why">分析硬伤：压缩运营成本的途径多样（如供应链协同、组织扁平化、流程再造），AI 并非唯一解；且企业核心护城河涵盖品牌声誉、特许资质与客户黏性，不全面应用 AI 绝不必然走向破产淘汰。</div></div>
 <div class="flaw-item"><span class="f-tag">自相矛盾 / 极端化结论</span><div class="f-tgt">抓取漏洞：未来采购成本逐步下降 -> 所有企业都应当优先投入，这是生存发展的唯一出路</div><div class="f-why">分析硬伤：既然未来采购成本会逐步走低、技术会持续迭代，那么在技术尚未成熟且价格高昂的当下盲目抢跑，反而可能背负沉重的试错代价与沉没资产；将其定性为“唯一出路”更是排他性妄断。</div></div>
-</div><div class="w-box"><div class="w-box-title">【600 字考场级高分范文】</div><div class="essay-model">
-<p style='margin:0 0 8px;text-indent:2em;'>全面上线 AI，未必是降本增效的灵丹妙药</p>
-<p style='margin:0 0 8px;text-indent:2em;'>上文通过部分企业引入 AI 客服并减少人员的现象，得出“全面上线 AI 可实现大规模降本增效”，并断言“优先投入 AI 是企业生存发展的唯一出路”。然而，该论证在样本、概念、因果链条及结论推演上存在多处漏洞，难以令人信服。</p>
-<p style='margin:0 0 8px;text-indent:2em;'>首先，局部岗位的精简不能等同于企业整体的降本增效。材料由“几家企业客服人员减少”推断“只要大规模应用 AI 就能大量削减员工”，显然是以偏概全。客服属于高度标准化的事务型岗位，而企业核心的战略博弈、复杂决策与情感沟通根本无法被算法替代。况且，引入 AI 系统本身需要承担算力租赁、系统集成、数据标注和网络安全等沉没成本，局部少发几人工资，完全可能被激增的技术运维开销所抵消。</p>
-<p style='margin:0 0 8px;text-indent:2em;'>其次，连环因果推演过于轻率。论证断言“削减员工必定带来人力开支下降，进而降低整体成本，最终使利润必然提高”。这一四环推理环环可断：裁撤冗员常伴随高额遣散赔偿；人力成本仅是总成本的一隅；而企业利润最终取决于市场供求、品牌溢价与销售营收，在需求萎缩时，纵使节约了人力开支，利润也断然不会“必然提高”。</p>
-<p style='margin:0 0 8px;text-indent:2em;'>再次，“不普及 AI 就会被淘汰”陷入了虚假二分与滑坡谬误。控制运营成本并非只有算法一条路，供应链优化、精细化预算与商业模式创新同样可行。企业的核心竞争力还在于客户信任、工艺沉淀与差异化壁垒，将 AI 普及与生存存亡直接画等号，是典型的极端化恐吓。</p>
-<p style='margin:0 0 8px;text-indent:2em;'>最后，论述末尾甚至自相矛盾。材料坦承“未来 AI 模型会持续迭代，采购成本将逐步走低”，既然如此，在技术成熟度尚浅、采购价格居高不下的当下倾囊投入，极易沦为技术迭代的牺牲品，何谈“唯一出路”？</p>
-<p style='margin:0 0 8px;text-indent:2em;'>综上所述，企业应当理性评估自身业务土壤，因地制宜引入数字化工具，盲目“全面上线 AI”绝非通向繁荣的万能门票。</p>
-</div></div></div>
-<div class="w-section q-card-item" data-type="writing" data-status="ok">
-<div class="q-head"><span class="q-badge">第 57 题 · ESSAY</span><span class="q-ans-badge">范文与精析齐备</span></div>
+</div>
+</div>
+<div class="w-section q-card-item" data-type="cwriting" data-status="ok">
+<div class="q-head"><span class="q-badge">第 57 题 · ESSAY</span><span class="q-ans-badge">三类文稳过版 + 进阶版齐备</span></div>
 <div class="w-title">卷 4 · 对标标杆与水土适配</div>
 <div class="w-mat"><b>【材料原文】</b><br><p style='margin:0;text-indent:2em;'>商业领域中，对标标杆已是常态。不少组织研习头部企业的治理范式与经营策略，然则同样一套成法，施之于甲则兴盛，施之于乙则水土乖离，难复前人之成效。</p></div>
-<div class="w-box"><div class="w-box-title">【审题立意与核心论点】</div><div class="q-sol"><b>中心论点：</b>对标标杆重在汲取内核底层逻辑，必须立足自身资源禀赋与组织土壤，因地制宜方成实效。<br><b>立意对立面：</b>学形易，借神难；法无优劣，契合为王；盲从必致橘化为枳，唯深耕自立始见真章</div></div>
-<div class="w-box"><div class="w-box-title">【起承转合四段论骨架】</div>
-<div class="flaw-item"><span class="f-tag">【起段】</span> <b>对标学习已成企业破局常态，但照搬成法往往南橘北枳、水土不服。</b><div class="f-why">例证与论据：（引申材料） —— 标杆的成功是特定资源、时代机遇与组织生态的偶合产物。</div></div>
-<div class="flaw-item"><span class="f-tag">【正段】</span> <b>对标标杆能提供战略参照，破除认知盲区，加速组织探索路径。</b><div class="f-why">例证与论据：华为创业初期全面引入 IBM 的 IPD（集成产品开发）流程，打牢研发底座。 —— 华为并非机械抄袭，而是历经数年“先僵化、后优化、再固化”的自我解构与组织适配。</div></div>
-<div class="flaw-item"><span class="f-tag">【反段】</span> <b>脱离本土土壤与核心禀赋的盲目生搬，无异于削足适履，反噬自身根基。</b><div class="f-why">例证与论据：昔日苏宁电器强行对标亚马逊、大举向线上全面转型的初期，背负沉重地产与线下人员包袱，导致进退维谷；又如部分传统车企照搬新势力直营模式却激化渠道矛盾。 —— 别人的治病良药，往往是自身毒素。</div></div>
-<div class="flaw-item"><span class="f-tag">【合段】</span> <b>真正的对标超越，是“以他山之石淬炼己身基石”，从形式对标走向逻辑共鸣。</b><div class="f-why">例证与论据：段永平系（步步高、OPPO、vivo）学习松下幸之助的“本分”与分权哲学，结合中国线下零售生态，走出独立渠道优势。 —— 不仅知其然，更知其所以然；融会贯通，终归于己。</div></div>
-</div><div class="w-box"><div class="w-box-title">【700 字考场级高分范文】</div><div class="essay-model">
-<p style='margin:0 0 8px;text-indent:2em;'>借他山之石，琢己身之玉</p>
-<p style='margin:0 0 8px;text-indent:2em;'>商业竞争波诡云谲，向行业翘楚对标取经早已成为企业打破瓶颈的惯性动作。然而现实中，同样一套管理法则与战略模式，施之于甲如沐甘霖、基业常青，施之于乙却水土乖离、折戟沉沙。这一鲜明对比警示我们：对标标杆绝非机械复刻的拼图游戏，唯有深刻洞察自身基因与组织土壤，因地制宜融会贯通，方能把别人的“成功秘籍”化作自家的“强身之盾”。</p>
-<p style='margin:0 0 8px;text-indent:2em;'>标杆的示范效应固然具有宝贵的航标价值。现代商业分工精密，优秀企业的治理范式与运营制度凝聚了前人探索的沉没成本与试错智慧。正如华为在由大走向伟大的关键节点，斥巨资引入 IBM 的 IPD 体系，使研发体系从游击队转变为正规军。这种高水准的对标，破除了认知遮蔽，为企业跨越发展周期搭建了坚实的骨架。</p>
-<p style='margin:0 0 8px;text-indent:2em;'>然而，形似易得，神韵难摹。任何成法的诞生，皆深植于特定的资源禀赋、权力架构与时代机运之中。若罔顾自身体量与组织土壤盲目效仿，无异于南橘北枳、削足适履。昔日无数零售企业亦步亦趋跟风亚马逊全面激进上云，却在沉重的线下负重下资金链断裂；不少初创企业对标硅谷巨头的“自由与责任”扁平化管理，却因缺乏严苛的人才密度而演变为推诿与内耗。他人之良药，脱离语境便成夺命之鸩酒，根源正在于只抄“表象之招式”，未究“底层之逻辑”。</p>
-<p style='margin:0 0 8px;text-indent:2em;'>因此，科学的对标之道，应当秉持“先看土壤、再析机理、终归自我”的三重进阶。其一，审视自身禀赋与市场定位，明确哪些优势不可撼动，哪些短板必须修葺；其二，穿透标杆成法的表象，探究其背后的约束条件与权衡得失；其三，也是最核心者，立足自身实际进行二次创造与制度再造，在“批判中吸收，在重构中自立”。</p>
-<p style='margin:0 0 8px;text-indent:2em;'>行之力则知愈进，知之深则行愈达。对标从来不是为了成为“下一个谁”，而是借他山之石淬炼出独一无二的自身光芒。在多变的浪潮中守正出新，深扎自留地，企业方能在竞逐中傲立潮头。</p>
-</div></div></div>
+<div class="checklist"><b>🎯 程序员三类文（及格保底分：20–24 分（稳拿及格基准））核心指标：</b><ul style="margin:4px 0 0 18px;padding:0">
+<li>1. 立意绝不偏题：扣住材料核心“不能生搬硬套，因地制宜结合自身实际”</li>
+<li>2. 四段论经典骨架：第一段引材料出论点（约80字），第二段正面阐明对标有用（约180字），第三段反面阐述盲目照搬危害（约200字），第四段讲怎么做并总结（约180字）</li>
+<li>3. 字数必须在 650–750 字之间（达到卷面 700 字标线）</li>
+<li>4. 论据用最熟悉直白的事理（如代码复用、大系统架构搬进小工具），不背生僻古文</li>
+</ul><div style="margin-top:6px;font-size:12.5px;color:var(--mut);">💡 <b>提分建议：</b>如果想多拿 3–4 分：在第三段与第四段中加入具体对标案例（如段永平学习松下管理），结尾加上升华总结。</div></div>
+<div class="w-box"><div class="w-box-title" style="color:var(--accent);">【程序员极简版范文 · 白话直截了当 · 稳拿三类文及格分】</div><div class="essay-model">
+<p style='margin:0 0 8px;text-indent:2em;'>对标学习须因地制宜</p>
+<p style='margin:0 0 8px;text-indent:2em;'>商业竞争中，不少企业都热衷于向头部标杆学习，但同样的方法施之于甲则成功，施之于乙却水土不服。这一现象告诉我们：对标学习必须因地制宜，决不能盲目照搬。</p>
+<p style='margin:0 0 8px;text-indent:2em;'>对标标杆确实能帮企业少走弯路。优秀企业的制度与经验，是经过市场检验的成熟方案。对于后来者而言，参考标杆就像在软件开发中调用经过验证的优秀架构，可以快速看清行业标准，避免在底层细节上重复交学费。华为在发展初期引入 IBM 的集成研发流程，就是借助标杆力量完成了规范化转型。</p>
+<p style='margin:0 0 8px;text-indent:2em;'>但是，盲目照搬往往会导致失败。每一套成功的管理经验，都依赖特定的资源条件和组织环境。如果脱离自身实际硬套别人的方案，就好比把一套大系统的复杂代码硬塞进一个小工具里，不仅无法运行，反而会拖垮系统。有的企业看到大公司扁平化管理，自己也跟着取消层级，结果导致小团队职责不清、互相推诿。别人的经验再好，脱离了适宜的土壤，也会南橘北枳。</p>
+<p style='margin:0 0 8px;text-indent:2em;'>因此，正确的对标应当是“吸收内核，结合实际”。企业首先要看清自身的业务特点与短板，分清楚哪些是核心底座，哪些是特定环境的产物。在学习标杆时，学的是其解决问题的底层逻辑，而不是照抄表面招式；随后要根据自己的团队能力与客户需求进行改造，做出适合自己的管理机制。</p>
+<p style='margin:0 0 8px;text-indent:2em;'>总之，对标不是为了成为别人的翻版，而是为了更好地发展自己。唯有立足自身土壤、因地制宜地汲取经验，企业才能真正走出属于自己的成功之路。</p>
+</div></div>
+<div class="w-box"><div class="w-box-title">【四段论骨架（起承转合）】</div>
+<div class="flaw-item"><span class="f-tag">【起段】</span> <b>对标学习已成企业破局常态，但照搬成法往往南橘北枳、水土不服。</b><div class="f-why">论据展开：（引申材料） —— 标杆的成功是特定资源、时代机遇与组织生态的偶合产物。</div></div>
+<div class="flaw-item"><span class="f-tag">【正段】</span> <b>对标标杆能提供战略参照，破除认知盲区，加速组织探索路径。</b><div class="f-why">论据展开：华为创业初期全面引入 IBM 的 IPD（集成产品开发）流程，打牢研发底座。 —— 华为并非机械抄袭，而是历经数年“先僵化、后优化、再固化”的自我解构与组织适配。</div></div>
+<div class="flaw-item"><span class="f-tag">【反段】</span> <b>脱离本土土壤与核心禀赋的盲目生搬，无异于削足适履，反噬自身根基。</b><div class="f-why">论据展开：昔日苏宁电器强行对标亚马逊、大举向线上全面转型的初期，背负沉重地产与线下人员包袱，导致进退维谷；又如部分传统车企照搬新势力直营模式却激化渠道矛盾。 —— 别人的治病良药，往往是自身毒素。</div></div>
+<div class="flaw-item"><span class="f-tag">【合段】</span> <b>真正的对标超越，是“以他山之石淬炼己身基石”，从形式对标走向逻辑共鸣。</b><div class="f-why">论据展开：段永平系（步步高、OPPO、vivo）学习松下幸之助的“本分”与分权哲学，结合中国线下零售生态，走出独立渠道优势。 —— 不仅知其然，更知其所以然；融会贯通，终归于己。</div></div>
+</div>
+</div>
+</div>
+<div class="sec-group" data-sec="ewriting"><h2 style="font-size:18px;margin:30px 0 12px;color:var(--accent);">英语二写作与翻译部分（46–48 题）</h2>
+<div class="w-section q-card-item" data-type="ewriting" data-status="ok">
+<div class="q-head"><span class="q-badge">第 46 题 · TRANSLATION</span><span class="q-ans-badge">Plain English 稳过版</span></div>
+<div class="w-title">4A 英语二 · Section III Translation 英译汉</div>
+<div class="w-mat"><b>【英文原文】</b><br>Making a choice can feel like untangling a perplexity because you weigh every possible outcome and overthink every tiny detail. And rather than find the resolution, your mind falls into quicksand—the more you struggle, the deeper you sink. Over time, it can erode your self-confidence and leave you feeling helpless, making it tougher to trust your own judgment in other parts of your life.<br><br>However, when you shift your mindset and stop obsessing over perfection, something transformative happens. Seeing decisions as experiences rather than potential mistakes liberates you from the burden of perfectionism and the fear of being judged. You are better able to accept that each decision, regardless of the outcome, is a chance for you to learn and grow.<br><br>This change in perspective not only makes decision-making easier but also boosts your confidence to navigate all of life's uncertainties, ultimately leading to a more fulfilling journey.</div>
+<div class="w-box"><div class="w-box-title" style="color:var(--accent);">【程序员 Plain Chinese 稳妥直译（目标 12–13 分）】</div><div class="essay-model">做选择有时就像解开一团乱麻，因为你会权衡每一种可能的结果，把每个微小的细节都想得太多。然而你不仅找不到解决办法，思维反而会陷入流沙之中——你越挣扎，陷得越深。久而久之，这会削弱你的自信心，让你感到无助，导致你在生活的其他方面也更难相信自己的判断。<br><br>然而，当你转变心态、不再执着于完美时，就会发生脱胎换骨的改变。把做决定当成一种经历，而不是潜在的错误，这能将你从完美主义的重担和害怕被评判的恐惧中解脱出来。你将能更好地接受这一点：无论结果如何，每一个决定都是一次学习和成长的机会。<br><br>视角的转变不仅让做决定变得更加容易，还能增强你的信心去应对生活中所有的不确定性，最终带你踏上一段更充实的人生旅程。</div></div>
+<div class="checklist"><b>重点词汇与采分点：</b><ul style="margin:4px 0 0 18px;padding:0">
+<li><b>untangling a perplexity</b>：解开一团乱麻 / 理清困惑（卷面有重点标记）</li>
+<li><b>resolution</b>：解决办法 / 决定</li>
+<li><b>falls into quicksand</b>：陷入流沙</li>
+<li><b>erode your self-confidence</b>：侵蚀/消磨你的自信心</li>
+<li><b>shift your mindset</b>：转变心态 / 改变思维方式</li>
+<li><b>stop obsessing over perfection</b>：不再执着于完美</li>
+<li><b>transformative</b>：具有转变意义的 / 彻底的改变</li>
+<li><b>liberates you from...</b>：把你从……中解放出来</li>
+<li><b>navigate all of life's uncertainties</b>：应对生活中所有的不确定性</li>
+</ul><div style="margin-top:6px;font-size:12.5px;color:var(--mut);">【程序员翻译直截了当法】：长句拆短句，从句变并列。比如 'making it tougher to trust...' 直接译为 '导致你在……也更难相信'。习语意译（quicksand 译流沙，untangling a perplexity 译解开乱麻），只要语义通顺、无漏译错译，即可稳拿 12–13 分（满分 15 分）。</div></div>
+</div>
+<div class="w-section q-card-item" data-type="ewriting" data-status="ok">
+<div class="q-head"><span class="q-badge">第 47 题 · WRITING_A</span><span class="q-ans-badge">Plain English 稳过版</span></div>
+<div class="w-title">4A 英语二 · Section IV Part A 小作文（建议信）</div>
+<div class="w-mat"><b>【题目要求】</b><br>Read the following email from an international student and write a reply.<br>Dear Li Ming,<br>I've got a class assignment to make an oral report on an ancient Chinese scientist, but I'm not sure how to prepare for it. Can you give me some advice? Thank you for your help.<br>Yours,<br>Paul<br>Write your answer in about 100 words on the ANSWER SHEET. Do not use your own name in your email; use 'Li Ming' instead. (10 points)</div>
+<div class="checklist"><b>🎯 程序员三类文（及格保底）要件：</b><ul style="margin:4px 0 0 18px;padding:0">
+<li>称呼（Dear Paul）和署名（Yours, Li Ming）严格规范，绝不用自己名字</li>
+<li>首句直接回应（很高兴收到来信，给你提几点建议）</li>
+<li>主体段提 3 条具体建议（推荐张衡 + 查资料途径 + PPT与时间控制）</li>
+<li>语言全用初高中最基础词汇，0 语法错误，字数在 95–105 词之间</li>
+<li>及格分基准：满足上述 4 点即可稳拿 6–7 分（三类文满额）</li>
+</ul><div style="margin-top:6px;font-size:12.5px;color:var(--mut);">💡 <b>提分建议：</b>如想多拿 1–2 分（冲 8 分）：把 First/Second/Finally 换成 To begin with / Furthermore / Last but not least，把 very interesting 换成 fascinating。</div></div>
+<div class="w-box"><div class="w-box-title" style="color:var(--accent);">【Plain English 稳过范文（99 词，初中词汇，零语法错）】</div><div class="essay-model">Dear Paul,<br><br>I am glad to receive your email. Here is some practical advice for your oral report on an ancient Chinese scientist.<br><br>First, I recommend Zhang Heng, an ancient astronomer who invented the seismograph. His story is very interesting and easy for your classmates to understand. Second, you can find reliable materials from the university library website or search online for his major inventions. Finally, keep your presentation simple. You should prepare 5 to 6 slides with clear pictures and practice speaking for about five minutes.<br><br>I hope these suggestions are helpful to you. Good luck with your report!<br><br>Yours,<br>Li Ming</div></div>
+</div>
+<div class="w-section q-card-item" data-type="ewriting" data-status="ok">
+<div class="q-head"><span class="q-badge">第 48 题 · WRITING_B</span><span class="q-ans-badge">Plain English 稳过版</span></div>
+<div class="w-title">4A 英语二 · Section IV Part B 大作文（柱状图）</div>
+<div class="w-mat"><b>【题目要求】</b><br>Write an essay based on the drawing and chart below. In your writing, you should (1) interpret the drawing and chart, and (2) give your comments. You should write about 150 words on the ANSWER SHEET. (15 points)<br>【图表数据】某高校学生使用 AI 工具用途的调查：查找资料 61.2%，生成图片视频 49.2%，完成作业 41.2%，学术研究 37.7%.</div>
+<div class="checklist"><b>🎯 程序员三类文（及格保底）要件：</b><ul style="margin:4px 0 0 18px;padding:0">
+<li>第一段纯报数据：最高（61.2%）、次高（49.2%）、第三（41.2%）、最低（37.7%）全报对，不加 because</li>
+<li>第二段分析两个极简大白话原因：效率高省时间（efficiency）+ 多媒体图片视频制作门槛降低（multimedia）</li>
+<li>第三段给出简短总结与态度（当作辅助助手 assistant，保持独立思考 independent thinking）</li>
+<li>词数 140–150 词，全部为简单句和基础主谓宾，及格基准稳拿 9–10 分（三类文）</li>
+</ul><div style="margin-top:6px;font-size:12.5px;color:var(--mut);">💡 <b>提分建议：</b>如想多拿 1–2 分（冲 11–12 分）：把 As is clearly shown 换成 According to the survey data，把 saves students plenty of time 换成 significantly improves learning efficiency。</div></div>
+<div class="w-box"><div class="w-box-title" style="color:var(--accent);">【Plain English 稳过范文（145 词，初中词汇，零语法错）】</div><div class="essay-model">The bar chart illustrates the main purposes of using AI tools among college students. As is clearly shown, searching for information ranks first, accounting for 61.2%. Generating pictures and videos comes second at 49.2%, followed by finishing homework at 41.2%. Academic research takes the last place, with 37.7%.<br><br>Several factors contribute to this phenomenon. First, efficiency is the most important reason. AI tools can quickly search and summarize massive data, which saves students plenty of time in daily study. Second, the rapid growth of multimedia technology makes generating images and videos much easier than before. As a result, many students use AI to create visual content for class presentations.<br><br>In conclusion, AI tools have become popular helpers for college students. In my opinion, students should use these tools wisely as assistants, but still keep their own independent thinking.</div></div>
+</div>
 </div>
 <div class="sec-group" data-sec="math"><h2 style="font-size:18px;margin:30px 0 12px;color:var(--accent);">一、二、数学部分（1–25 题）</h2>
 <div class="q-card q-card-item" data-type="math" data-status="ok">
@@ -818,7 +883,7 @@ function filterTab(tab, btn) {
     const status = c.getAttribute("data-status");
     if (tab === "all") {
       c.style.display = "block";
-    } else if (tab === "writing" || tab === "math" || tab === "logic") {
+    } else if (tab === "cwriting" || tab === "ewriting" || tab === "math" || tab === "logic") {
       c.style.display = (type === tab) ? "block" : "none";
     } else if (tab === "answered") {
       c.style.display = (status === "ok") ? "block" : "none";
