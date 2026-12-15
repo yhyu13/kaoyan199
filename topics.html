@@ -118,11 +118,12 @@ a{color:var(--accent)}
 </head><body>
 <div class="wrap">
 <h1>考点专题</h1>
-<p class="sub">每个 Tab 一个专题：公式总表 → 规律 → 考点 → 坑 → 分级样例题 → 真题对照。五个专题全部建完：数列、组合、绝对值·韦达、应用题、几何。</p>
+<p class="sub">每个 Tab 一个专题：公式总表 → 规律 → 考点 → 坑 → 分级样例题 → 真题对照。六个专题：数列、绝对值·韦达、因式分解、应用题、计数·概率、几何。</p>
 
 <nav class="tabs" id="tabs">
   <button data-t="seq" class="on">数列 · 等差/等比</button>
   <button data-t="alg">绝对值 · 韦达</button>
+  <button data-t="fac">因式分解 · 整式</button>
   <button data-t="app">应用题</button>
   <button data-t="setp">集合 · 计数 · 概率</button>
   <button data-t="geo">几何</button>
@@ -200,8 +201,8 @@ a{color:var(--accent)}
 
 <div class="card">
   <div class="kt"><div class="kt-t">这一块在知识库里的两张卡</div>
-    <div class="kt-r"><span class="k">前 n 项和</span><span class="v"><a href="kb/index.html#e=kp%3Asn-diff">前 n 项和与通项：差一步就出来了</a></span></div>
-    <div class="kt-r"><span class="k">裂项</span><span class="v"><a href="kb/index.html#e=kp%3Atelescoping">裂项相消：先认出 u_k，再拆成相邻两项相减</a></span></div></div>
+    <div class="kt-r"><span class="k">前 n 项和</span><span class="v"><a href="知识库/index.html#e=kp%3Asn-diff">前 n 项和与通项：差一步就出来了</a></span></div>
+    <div class="kt-r"><span class="k">裂项</span><span class="v"><a href="知识库/index.html#e=kp%3Atelescoping">裂项相消：先认出 u_k，再拆成相邻两项相减</a></span></div></div>
 </div>
 
 <h2>规律：为什么只有这几种题</h2>
@@ -373,6 +374,17 @@ a{color:var(--accent)}
 <div class="fx"><div class="fxname">数轴上的距离和</div>
   <div class="fxeq">$|x-a|+|x-b|\ge|a-b|$</div>
   <div class="fxuse">求最小值；等号在 $a\le x\le b$ 上取到</div></div>
+  <h3>一补、绝对值最值（3 条）</h3>
+  <div class="fx"><div class="fxname">距离和最小值</div>
+  <div class="fxeq">$|x-a|+|x-b|\ge|a-b|$，等号在 $\min(a,b)\le x\le\max(a,b)$ 上取到</div>
+  <div class="fxuse">多个绝对值相加：奇数个点取中位数，偶数个点取中间两点之间的任意值</div></div>
+  <div class="fx"><div class="fxname">距离差最值</div>
+  <div class="fxeq">$\bigl||x-a|-|x-b|\bigr|\le|a-b|$</div>
+  <div class="fxuse">最大值 $|a-b|$，在 $x$ 落在两点外侧时取到</div></div>
+  <div class="fx"><div class="fxname">两变量三角不等式</div>
+  <div class="fxeq">$|x-y|\le|x|+|y|$，严格小于 $\iff xy\gt0$；等号 $\iff xy\le0$</div>
+  <div class="fxuse">4A 第 20 题：令 $x=a-2,\ y=b-2$ 直接套</div></div>
+
 
   <h3>二、韦达（5 条）</h3>
   <div class="fx"><div class="fxname">韦达定理与本卷记法</div>
@@ -564,19 +576,28 @@ a{color:var(--accent)}
   <div class="key">本卷这一类考了 <em>6 道</em>（第 5、9、17、18、19、21 题），档位全在 A–C，没有一道是「直接求两个根」。另有第 24 题均值不等式，与本类共享「先翻成方程」这一步，单独记在这里不并进计数。</div>
 </div>
 
+
+<h2>模考对照：绝对值最值（4A 第 20 题）</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">4A 第 20 题 · 绝对值不等式 · 答案 D</div>
+    <div class="kt-q">$\dfrac{|a-b|}{|a-2|+|b-2|}\lt1$。（1）$ab\gt2(a+b)$；（2）$2(a+b)-ab\lt4$。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">令 $x=a-2,\ y=b-2$，则 $a-b=x-y$，原式即 $|x-y|\lt|x|+|y|$，充要条件是 $xy\gt0$，即 $(a-2)(b-2)\gt0$，展开得 $ab-2(a+b)+4\gt0$。条件(1) 加 4 必然成立；条件(2) 移项就是它。两个都充分。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">一补 两变量三角不等式</span></div></div>
+  <div class="key">条件充分性里出现绝对值比大小，第一反应是<em>换元成距离 / 三角不等式</em>，不要去平方（容易丢符号）。</div>
+</div>
 <h2>和知识库怎么搭</h2>
 <div class="card">
   <p style="margin:0 0 8px">公式表里每一条都有一个对应卡，卡里挂着真题和母题。点过去看的是同一套判断，不是另一份笔记。</p>
   <div class="kt"><div class="kt-t">绝对值：只看负号个数</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Aabs-sign">打开卡「绝对值符号：只看负号个数」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Aabs-sign">打开卡「绝对值符号：只看负号个数」</a></span></div></div>
   <div class="kt"><div class="kt-t">韦达：和与积可逆</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Avieta">打开卡「韦达定理：和与积是可逆的」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Avieta">打开卡「韦达定理：和与积是可逆的」</a></span></div></div>
   <div class="kt"><div class="kt-t">判别式：判存在性</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Adiscriminant">打开卡「判别式：这组数到底存不存在」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Adiscriminant">打开卡「判别式：这组数到底存不存在」</a></span></div></div>
   <div class="kt"><div class="kt-t">恒正：开口 + 判别式</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Aquadratic-sign">打开卡「二次函数恒正：开口 + 判别式两个条件」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Aquadratic-sign">打开卡「二次函数恒正：开口 + 判别式两个条件」</a></span></div></div>
   <div class="kt"><div class="kt-t">解集：穿针与开闭</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Ainequality-set">打开卡「不等式解集：穿针引线 + 端点开闭」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Ainequality-set">打开卡「不等式解集：穿针引线 + 端点开闭」</a></span></div></div>
 </div>
 
 <h2>怎么用这一页</h2>
@@ -587,6 +608,128 @@ a{color:var(--accent)}
     <li>做六道样例题：A1、A2 各 30 秒；A3、A4 各 60 秒；A5 一分半；A6 两分钟，重点是回验 $\Delta$ 那一步。</li>
     <li>最后读真题对照，按题号顺序重做第 9、19 题，只写「条件怎么翻成 $s,p$ 或集合」这一句，不写完整过程。</li>
   </ol>
+</div>
+</section>
+
+
+<!-- ============================ 因式分解 ============================ -->
+<section id="t-fac" hidden>
+<h2>一句话总览</h2>
+<div class="card">
+  <p style="margin:0 0 8px">因式分解只有一条动作顺序：<em>先提公因式，再数项数</em>。两项想平方差或立方和差；三项想完全平方或十字相乘；四项想分组；都不行就试根——把 $x=\pm1,\pm2$ 代进去，等于 0 就拆出因式 $x-a$。</p>
+  <div class="key">判据：提公因式永远是第一步，<em>漏掉公因式就是分解不彻底</em>；「$x-a$ 是 $F(x)$ 的因式」直接翻译成 $F(a)=0$。</div>
+</div>
+
+<h2>公式总表</h2>
+<div class="card">
+  <h3>一、两项与三项（6 条）</h3>
+  <div class="fx"><div class="fxname">提公因式</div>
+  <div class="fxeq">$ma+mb=m(a+b)$</div>
+  <div class="fxuse">任何分解的第一眼；每项都有同一个因式就先提出来</div></div>
+  <div class="fx"><div class="fxname">平方差</div>
+  <div class="fxeq">$a^2-b^2=(a+b)(a-b)$</div>
+  <div class="fxuse">两项、符号相反、两项都能写成平方</div></div>
+  <div class="fx"><div class="fxname">完全平方</div>
+  <div class="fxeq">$a^2\pm2ab+b^2=(a\pm b)^2$</div>
+  <div class="fxuse">三项：首尾是平方，中间是首尾乘积的 2 倍</div></div>
+  <div class="fx"><div class="fxname">立方和差</div>
+  <div class="fxeq">$a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)$</div>
+  <div class="fxuse">两项、都是立方；第二个括号中间符号与第一个相反</div></div>
+  <div class="fx"><div class="fxname">十字相乘</div>
+  <div class="fxeq">$x^2+(p+q)x+pq=(x+p)(x+q)$</div>
+  <div class="fxuse">二次三项式、常数项拆成两个数，和等于一次项系数</div></div>
+  <div class="fx"><div class="fxname">平方和变形</div>
+  <div class="fxeq">$x^2+\dfrac{1}{x^2}=\left(x+\dfrac1x\right)^2-2$，$a^2+b^2=(a+b)^2-2ab$</div>
+  <div class="fxuse">条件给了倒数和或和与积，凑出平方</div></div>
+
+  <h3>二、高次与因式定理（4 条）</h3>
+  <div class="fx"><div class="fxname">分组分解</div>
+  <div class="fxeq">$ax+ay+bx+by=(a+b)(x+y)$</div>
+  <div class="fxuse">四项：两两分组，两组能提成同一个括号</div></div>
+  <div class="fx"><div class="fxname">因式定理</div>
+  <div class="fxeq">$F(x)$ 有因式 $x-a\iff F(a)=0$</div>
+  <div class="fxuse">「$x-a$ 是 $F(x)$ 的因式」「$F(x)$ 能被 $x-a$ 整除」</div></div>
+  <div class="fx"><div class="fxname">余式定理</div>
+  <div class="fxeq">$F(x)\div(x-a)$ 的余数 $=F(a)$；$\div(ax-b)$ 的余数 $=F\!\left(\dfrac ba\right)$</div>
+  <div class="fxuse">题目问「余式」「余数」时，直接代根</div></div>
+  <div class="fx"><div class="fxname">待定系数</div>
+  <div class="fxeq">$x^2-x-1$ 整除 $ax^3+bx+1$ $\Rightarrow$ 设商为 $(ax+c)$ 比对系数</div>
+  <div class="fxuse">二次式整除三次式时，商一定是一次式</div></div>
+</div>
+
+<h2>考点清单（4 类）</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">① 公式法分解</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">两项差平方、三项完全平方、两项立方和差</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">先提公因式，再套公式；最后检查「能不能继续分」</span></div></div>
+  <div class="kt"><div class="kt-t">② 十字相乘</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">$x^2+bx+c$ 型，或首项系数不为 1 的二次三项式</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">拆常数项，找两数使「交叉乘积之和 = 一次项系数」</span></div></div>
+  <div class="kt"><div class="kt-t">③ 分组与换元</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">四项以上、能两两配对；或出现 $(x+1)$ 这类整体</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">把相同的括号当成一个字母 $t$，降次后再分解</span></div></div>
+  <div class="kt"><div class="kt-t">④ 因式定理求参数</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">「$x-a$ 是 $f(x)$ 的因式」「$f(x)$ 有因式 $x+2$」「能被……整除」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">令 $f(a)=0$ 列方程；多个因式就代多个根</span></div></div>
+</div>
+
+<h2>三个坑</h2>
+<div class="card">
+  <ol class="rule">
+    <li><em>漏提公因式</em>：$2x^2-8$ 只写 $(x+2)(x-2)$，正确答案是 $2(x+2)(x-2)$。</li>
+    <li><em>符号写反</em>：$a^3-b^3=(a-b)(a^2+ab+b^2)$，第二个括号中间是<strong>加号</strong>。</li>
+    <li><em>因式定理代错点</em>：$x+2$ 是 $f(x)$ 的因式 $\Rightarrow f(-2)=0$，不是 $f(2)=0$。</li>
+  </ol>
+</div>
+
+<h2>分级样例题（3 道，先自己算）</h2>
+<div class="card">
+  <div class="tagline"><span class="tag g">送分</span><span class="tag">F1</span></div>
+  <div class="q"><div class="stem">分解因式：$2x^2-8$。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$2(x+2)(x-2)$。<br>
+      先提公因式 $2$，再用平方差。<br>
+      <span class="mut">只写 $(x+2)(x-2)$ 漏了 2，是最常见的失分点。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag">F2</span></div>
+  <div class="q"><div class="stem">分解因式：$x^3-6x^2+9x$。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$x(x-3)^2$。<br>
+      提 $x$ 得 $x(x^2-6x+9)$，括号里是完全平方。<br>
+      <span class="mut">顺序固定：先公因式，再公式；不要一开始就试图十字相乘。</span>
+    </div></details>
+  </div>
+
+  <div class="tagline" style="margin-top:14px"><span class="tag r">易错</span><span class="tag">F3</span></div>
+  <div class="q"><div class="stem">已知 $x-2$ 是 $f(x)=x^3+ax^2-3x+2$ 的因式，求 $a$。</div>
+    <details class="ans"><summary></summary><div class="body">
+      答案：$a=-1$。<br>
+      由因式定理 $f(2)=0$：$8+4a-6+2=0$，即 $4+4a=0$，得 $a=-1$。<br>
+      <span class="mut">核对：$f(2)=8-4-6+2=0$。别把 $x-2$ 代成 $f(-2)$。</span>
+    </div></details>
+  </div>
+</div>
+
+<h2>模考对照：因式分解与因式定理</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">3A 第 1 题 · 因式定理 · 答案 C（$\dfrac12$）</div>
+    <div class="kt-q">如果 $x^2-x-1$ 是 $ax^3+bx+1$ 的一个因式，则 $b^a$ 的值是。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">二次式整除三次式，商一定是一次式：设 $(x^2-x-1)(ax+c)$，展开比对系数得 $a=-1$、$b=2$，故 $b^a=2^{-1}=\dfrac12$。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">待定系数 + 因式定理</span></div></div>
+
+  <div class="kt"><div class="kt-t">4A 第 16 题 · 完全平方差 · 答案 C</div>
+    <div class="kt-q">自然数 $n=156$。（1）$n+100$ 是完全平方数；（2）$n+168$ 是完全平方数。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">联合两条件：$m^2-k^2=68$，因式分解成 $(m-k)(m+k)=68$；两因子必须同奇偶，只有 $2\times34$，解得 $m=18,k=16,n=156$。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">平方差 + 同奇偶筛选</span></div></div>
+
+  <div class="kt"><div class="kt-t">2A 第 25 题 · 因式定理 · 答案 A</div>
+    <div class="kt-q">已知 $f(x)=x^3+ax^2+bx+8$，则可以确定 $a+b$ 的值。（1）$x+1$ 和 $x+2$ 是 $f(x)$ 的两个因式；（2）$x-1$ 是 $f(x)$ 的因式。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">「是……的因式」就是 $f(\text{根})=0$：条件(1) 代 $-1$、$-2$ 得两个方程，解出 $a,b$，能定 $a+b$；条件(2) 只有一个方程，不够。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">因式定理列方程</span></div></div>
+
+  <div class="key">模考里因式分解很少单独考，更多是<em>中间工具</em>：完全平方差、因式定理求参数、方程两边因式分解。</div>
 </div>
 </section>
 
@@ -790,15 +933,15 @@ a{color:var(--accent)}
 <h2>和知识库怎么搭</h2>
 <div class="card">
   <div class="kt"><div class="kt-t">应用题总览</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Am-app">打开卡「应用题：先化成「同一单位」再动笔」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Am-app">打开卡「应用题：先化成「同一单位」再动笔」</a></span></div></div>
   <div class="kt"><div class="kt-t">工程问题</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Aengineering">打开卡「工程问题：设总量为 1」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Aengineering">打开卡「工程问题：设总量为 1」</a></span></div></div>
   <div class="kt"><div class="kt-t">浓度题</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Aconcentration">打开卡「浓度题：永远只算溶质」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Aconcentration">打开卡「浓度题：永远只算溶质」</a></span></div></div>
   <div class="kt"><div class="kt-t">行程相遇</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Ameeting">打开卡「行程相遇：先定速度比，再用「同时到达」」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Ameeting">打开卡「行程相遇：先定速度比，再用「同时到达」」</a></span></div></div>
   <div class="kt"><div class="kt-t">比例与整数解</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Aratio-integer">打开卡「比例与整数解：整除性是隐藏条件」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Aratio-integer">打开卡「比例与整数解：整除性是隐藏条件」</a></span></div></div>
   <div class="key">这里的每类考点与知识库用同一套 id 对齐：工程、浓度、行程、比例各有一张卡，卡里再挂真题和母题。做题卡住时先回卡看「唯一入口」，不要在本页和知识库之间重复找同一句话。</div>
 </div>
 
@@ -945,6 +1088,26 @@ a{color:var(--accent)}
     <div class="kt-r"><span class="k">怎么防</span><span class="v">记口诀：单个加、两两减、三个加回来</span></div></div>
 </div>
 
+
+<h2>概率：五个动作</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">① 古典概型 $P=\dfrac{m}{n}$</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">「任取」「随机选」「等可能」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">先定样本空间总数 $n$（排列还是组合要统一），再数满足条件的 $m$</span></div></div>
+  <div class="kt"><div class="kt-t">② 对立事件：至少 = 1 − 都不</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">「至少一个」「至少一次」「至少有一件」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">$P(\text{至少})=1-P(\text{一个都没有})$；反面往往只有一种情况</span></div></div>
+  <div class="kt"><div class="kt-t">③ 独立重复试验（二项）</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">「每次概率相同」「放回」「连续 $n$ 次恰有 $k$ 次」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">$P_n(k)=C_n^k p^k(1-p)^{n-k}$；「至少」多时用 $1-\sum$ 反面</span></div></div>
+  <div class="kt"><div class="kt-t">④ 分情况相加（互斥路径）</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">「恰有一个」「甲赢或乙赢」「相遇」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">把事件拆成互斥的几条路，分别算概率再相加；不重不漏</span></div></div>
+  <div class="kt"><div class="kt-t">⑤ 分组概率：先分母再分子</div>
+    <div class="kt-r"><span class="k">识别</span><span class="v">「分到几个房间」「每个房间至少 1 人」「恰有 $k$ 人」</span></div>
+    <div class="kt-r"><span class="k">第一笔</span><span class="v">分母用满足前提（如每房至少一人）的分配数，分子只数符合事件的那些</span></div></div>
+</div>
+
 <h2>分级样例题（6 道，先自己算）</h2>
 <div class="card">
   <div class="tagline"><span class="tag g">送分</span><span class="tag">C1</span></div>
@@ -1018,19 +1181,69 @@ a{color:var(--accent)}
   <div class="key">整份 2026 卷 55 题里，纯排列组合只有 <em>1 道</em>（路线计数，C 档），概率里的组合 <em>1 道</em>。所以组合在这个考试里的角色是<em>工具</em>：它很少自己当主角，但会在概率、条件推理、分组题里反复被借。这也是为什么「讲全十个动作」比「多刷十道题」更值。</div>
 </div>
 
+
+<h2>模考对照：排列组合与概率</h2>
+<div class="card">
+  <div class="kt"><div class="kt-t">1A 第 13 题 · 定序问题 · 答案 E（840）</div>
+    <div class="kt-q">7 人排队，其中甲、乙、丙顺序一定，共有多少种不同排法。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">7 人全排列 $7!$ 里，甲、乙、丙三人的 $3!$ 种相对顺序只有 1 种符合，故 $\dfrac{7!}{3!}=840$。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">定序 = 全排列 ÷ 固定顺序的个数</span></div></div>
+
+  <div class="kt"><div class="kt-t">1A 第 12 题 · 错排 · 答案 D（20）</div>
+    <div class="kt-q">5 个编号球放入 5 个编号盒，每盒 1 球，恰有 2 个球与盒编号相同，共有多少种放法。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">先选哪 2 个对号：$C_5^2=10$；剩下 3 个必须全错位，$D_3=2$；共 $10\times2=20$。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">错排 $D_3=2$、$D_4=9$、$D_5=44$</span></div></div>
+
+  <div class="kt"><div class="kt-t">3A 第 24 题 · 禁位排列 · 答案 E（$N=78$）</div>
+    <div class="kt-q">（2）五人排成一排，甲不许排第一、乙不许排第二的排法有 $N$ 种。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">容斥：$5!-4!-4!+3!=120-24-24+6=78$，条件(2) 充分；条件(1) 的小球放盒子不是 78。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">工具⑦ 容斥（单个减、两两加回）</span></div></div>
+
+  <div class="kt"><div class="kt-t">2A 第 11 题 · 分组分配 · 答案 D（100）</div>
+    <div class="kt-q">4 位医生、1 位护士共 5 人赶赴 A、B、C 三个检测点，每点至少 1 人，且护士不去 A，不同的安排方法有多少种。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">先算 5 人分 3 点每点至少 1 人的满射数，再减去「护士在 A」的那部分，得 100。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">分组分配 + 容斥扣限制</span></div></div>
+
+  <div class="kt"><div class="kt-t">2A 第 7 题 · 概率 · 答案 D（$\dfrac12$）</div>
+    <div class="kt-q">甲、乙、丙、丁 4 支球队，每场胜率相等，任意分成两组（每组两队）比赛，胜者再赛，则甲、乙相遇的概率。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">分两路：首轮同组 $\dfrac13$；首轮不同组 $\dfrac23$ 且都进决赛 $\dfrac14$，合计 $\dfrac13+\dfrac23\cdot\dfrac14=\dfrac12$。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">④ 分情况相加</span></div></div>
+
+  <div class="kt"><div class="kt-t">3A 第 5 题 · 对立事件 · 答案 A（0.488）</div>
+    <div class="kt-q">一批产品次品率 0.2，逐次检测后放回，连续 3 次检测中至少有一件次品的概率。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">用反面：三次全是正品 $0.8^3=0.512$，所求 $1-0.512=0.488$。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">② 对立事件</span></div></div>
+
+  <div class="kt"><div class="kt-t">3A 第 13 题 · 分组概率 · 答案 B（$\dfrac35$）</div>
+    <div class="kt-q">5 个人以相同概率分到甲、乙、丙三个房间，每个房间至少 1 人，则房间恰好有两人的概率。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">分母：每房至少 1 人的分配数 $3^5-3\cdot2^5+3=150$；分子：$2+2+1$ 型 $3\times5\times6=90$；$\dfrac{90}{150}=\dfrac35$。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">⑤ 分组概率：先分母再分子</span></div></div>
+
+  <div class="kt"><div class="kt-t">1A 第 14 题 · 抽查概率 · 答案 A（$\dfrac{25}{28}$）</div>
+    <div class="kt-q">8 个景点中有 2 个卫生不合格，抽查 5 个，至少抽查到一个不合格景点的概率。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">反面是一个不合格都没抽到：$\dfrac{C_6^5}{C_8^5}=\dfrac{6}{56}$，所求 $1-\dfrac{6}{56}=\dfrac{25}{28}$。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">② 对立事件 + 古典概型</span></div></div>
+
+  <div class="kt"><div class="kt-t">1A 第 15 题 · 二项概率 · 答案 $\dfrac{21}{32}$（选项缺页）</div>
+    <div class="kt-q">6 个员工每人上网概率都是 $\dfrac12$，至少 3 人同时上网的概率。</div>
+    <div class="kt-r"><span class="k">真考什么</span><span class="v">$\dfrac{C_6^3+C_6^4+C_6^5+C_6^6}{2^6}=\dfrac{20+15+6+1}{64}=\dfrac{21}{32}$。</span></div>
+    <div class="kt-r"><span class="k">对应</span><span class="v">③ 独立重复试验</span></div></div>
+
+  <div class="key">模考里排列组合很少单独当大题，更多是和<em>概率、分组</em>绑在一起考；看到「至少」先想反面，看到「恰有」先拆互斥路径。</div>
+</div>
 <h2>和知识库怎么搭</h2>
 <div class="card">
   <p style="margin:0 0 8px">两套材料用<em>同一套 id</em> 对齐：这里的每个工具，都能直接跳到知识库对应的那张卡，卡里再往下挂真题和母题。</p>
   <div class="kt"><div class="kt-t">排列组合 · 有序无序</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Am-perm">打开卡「排列组合：有序无序决定第一条式子」</a>（另有草稿版 <a href="course.html#kp-m-perm">课.html 考点库锚点</a>）</span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Am-perm">打开卡「排列组合：有序无序决定第一条式子」</a>（另有草稿版 <a href="课.html#kp-m-perm">课.html 考点库锚点</a>）</span></div></div>
   <div class="kt"><div class="kt-t">容斥原理</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Ainclusion-exclusion">打开卡「容斥原理：两个等式相减」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Ainclusion-exclusion">打开卡「容斥原理：两个等式相减」</a></span></div></div>
   <div class="kt"><div class="kt-t">路线计数 · 标数法</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Aroute-count">打开卡「路线计数：标数法」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Aroute-count">打开卡「路线计数：标数法」</a></span></div></div>
   <div class="kt"><div class="kt-t">古典概型</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Aclassical-prob">打开卡「古典概型：先数样本空间」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Aclassical-prob">打开卡「古典概型：先数样本空间」</a></span></div></div>
   <div class="kt"><div class="kt-t">「恰有一个」</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Aindependent-prob">打开卡「恰有一个 = 两条互斥路径相加」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Aindependent-prob">打开卡「恰有一个 = 两条互斥路径相加」</a></span></div></div>
   <div class="key">反向也能走：知识库的卡里有「谁引用了我」，真题和母题都挂在卡下面。所以复习路径是<em>专题学工具 → 知识库查卡 → 卡里跳真题</em>，三边不重复写内容。</div>
 </div>
 
@@ -1262,15 +1475,15 @@ a{color:var(--accent)}
 <div class="card">
   <p style="margin:0 0 8px">本页的每个动作都对应一张知识库卡片，卡里再挂真题和变式。点卡看细节，本页只负责把动作排成顺序。</p>
   <div class="kt"><div class="kt-t">总入口：先找可用的那块面积</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Am-geo">打开卡「几何：先找「可用的那块面积」」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Am-geo">打开卡「几何：先找「可用的那块面积」」</a></span></div></div>
   <div class="kt"><div class="kt-t">正方体与球：数卦限</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Asolid-quadrant">打开卡「正方体与球：唯一动作是数卦限」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Asolid-quadrant">打开卡「正方体与球：唯一动作是数卦限」</a></span></div></div>
   <div class="kt"><div class="kt-t">正方体三切：$1,\sqrt{2},\sqrt{3}$</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Asolid-triple-tangent">打开卡「正方体三切：1、√2、√3」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Asolid-triple-tangent">打开卡「正方体三切：1、√2、√3」</a></span></div></div>
   <div class="kt"><div class="kt-t">圆与正方形：方向相反的一对</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Acircle-square">打开卡「圆与正方形：π/4 与 2/π 方向相反」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Acircle-square">打开卡「圆与正方形：π/4 与 2/π 方向相反」</a></span></div></div>
   <div class="kt"><div class="kt-t">把代数式翻译成距离</div>
-    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="kb/index.html#e=kp%3Acircle-distance">打开卡「把代数式翻译成距离」</a></span></div></div>
+    <div class="kt-r"><span class="k">知识库</span><span class="v"><a href="知识库/index.html#e=kp%3Acircle-distance">打开卡「把代数式翻译成距离」</a></span></div></div>
 </div>
 
 <h2>怎么用这一页</h2>
@@ -1285,7 +1498,7 @@ a{color:var(--accent)}
 </section>
 
 <footer>
-  专题页与 <a href="kp.html">考点识别</a>、<a href="charts.html">图表解析</a> 共用一套数据口径：考点 id、档位、建议耗时。<br>
+  专题页与 <a href="考点识别.html">考点识别</a>、<a href="图表解析.html">图表解析</a> 共用一套数据口径：考点 id、档位、建议耗时。<br>
   样例题答案全部用脚本验算（$a_{10}=29$、$S_{10}=155$、$S_5=93$、$q=1$ 或 $-2$、$S_n=(n-1)2^{n+1}+2$、$n=9$ 时 $S_n=117$）。<br>
   <a href="index.html">← 回到入口</a>
 </footer>
@@ -1295,8 +1508,8 @@ a{color:var(--accent)}
 (function(){
   var tabs = document.getElementById('tabs');
   var btns = tabs.querySelectorAll('button');
-  var KEYS = ['seq','alg','app','setp','geo'];
-  var NAME = {seq:'数列（等差/等比）', alg:'绝对值与韦达', app:'应用题',
+  var KEYS = ['seq','alg','fac','app','setp','geo'];
+  var NAME = {seq:'数列（等差/等比）', alg:'绝对值与韦达', fac:'因式分解与整式', app:'应用题',
               setp:'集合·计数·概率', geo:'几何'};
 
   function show(id){
@@ -1468,7 +1681,7 @@ a{color:var(--accent)}
     copyText('# 考点专题 · ' + (NAME[id] || '') + '\n\n' + mdOf(sec), this);
   };
   document.getElementById('copyAll').onclick = function(){
-    var parts = ['seq', 'alg', 'app', 'setp', 'geo'].map(function(k){
+    var parts = ['seq', 'alg', 'fac', 'app', 'setp', 'geo'].map(function(k){
       var sec = document.getElementById('t-' + k);
       return sec ? '# 考点专题 · ' + NAME[k] + '\n\n' + mdOf(sec) : '';
     }).filter(Boolean);
