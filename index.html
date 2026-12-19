@@ -1,273 +1,554 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2026 管综备考 · 入口</title>
+<title>管综自习室 · 2026 管理类联考免费自学站</title>
+<meta name="description" content="2026 管综真题、四套机构模考、写作训练和可打印的背诵资料。免费，不用注册，做题记录只存在你的浏览器里。">
 <style>
 :root{
-  --bg:#f6f4ef; --fg:#1e211d; --mut:#6b7069; --line:#ddd8ce; --card:#fffdf8;
-  --accent:#2e6b4f; --warn:#a33f2e; --chip:#f0ece2;
+  --bg:#f7f4ec; --bg2:#efe9da; --ink:#1a201b; --ink2:#5d655d; --mut:#8a9088;
+  --line:#e3dccd; --card:#fffdf7; --card2:#f3eee2;
+  --accent:#245c43; --accent2:#3a7d5d; --hot:#c9562a; --gold:#dfa043;
+  --shadow:0 1px 2px rgba(24,34,24,.04),0 14px 36px -22px rgba(24,34,24,.28);
+  --serif:"Noto Serif SC","Songti SC","STSong",SimSun,serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#141613; --fg:#e9e7e1; --mut:#9aa09a; --line:#2c2f2a; --card:#1c1f1b;
-    --accent:#7fc9a2; --warn:#e0876f; --chip:#22261f;
+    --bg:#111511; --bg2:#0c0f0c; --ink:#ece8df; --ink2:#b3b9b0; --mut:#878e86;
+    --line:#252b24; --card:#181d17; --card2:#1f251e;
+    --accent:#7dc7a0; --accent2:#98d8b6; --hot:#f08a5d; --gold:#f0b65e;
+    --shadow:0 1px 2px rgba(0,0,0,.2),0 18px 40px -24px rgba(0,0,0,.7);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#141613; --fg:#e9e7e1; --mut:#9aa09a; --line:#2c2f2a; --card:#1c1f1b;
-  --accent:#7fc9a2; --warn:#e0876f; --chip:#22261f;
+  --bg:#111511; --bg2:#0c0f0c; --ink:#ece8df; --ink2:#b3b9b0; --mut:#878e86;
+  --line:#252b24; --card:#181d17; --card2:#1f251e;
+  --accent:#7dc7a0; --accent2:#98d8b6; --hot:#f08a5d; --gold:#f0b65e;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 18px 40px -24px rgba(0,0,0,.7);
 }
-body{margin:0;background:var(--bg);color:var(--fg);
-  font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   -webkit-text-size-adjust:100%;}
-.wrap{max-width:860px;margin:0 auto;padding:26px 18px 70px}
-.top{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-h1{font-size:26px;line-height:1.3;margin:0;letter-spacing:.01em}
-.days{font-size:13px;color:var(--warn);border:1px solid var(--warn);
-  border-radius:999px;padding:2px 11px;white-space:nowrap;margin-top:5px}
-.sub{color:var(--mut);font-size:14.5px;margin:6px 0 22px}
-.tbtn{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--fg);
-  border-radius:999px;padding:5px 14px;font:inherit;font-size:13.5px;cursor:pointer}
-h2{font-size:17px;margin:30px 0 12px;padding-top:12px;border-top:1px solid var(--line);
-  display:flex;align-items:baseline;gap:8px}
-h2 small{font-weight:400;color:var(--mut);font-size:12.5px}
-a.sprint{display:block;text-decoration:none;color:inherit;margin:0 0 16px;
-  background:linear-gradient(135deg,#fff3e0,#e8f5ec);border:2px solid #e65100;
-  border-radius:16px;padding:16px 18px}
-a.sprint .sk{display:block;font-size:13px;font-weight:700;color:#e65100;letter-spacing:.08em}
-a.sprint .st{display:block;font-size:20px;font-weight:700;margin:4px 0 6px;line-height:1.5}
-a.sprint .sa{font-size:14px;color:var(--accent)}
-.quick{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
-.quick a{ border:1px solid var(--line); background:var(--card); color:var(--fg);
-  border-radius:999px; padding:6px 15px; font-size:14px; text-decoration:none; }
-.quick a:hover{ border-color:var(--accent); color:var(--accent); }
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-a.card{display:block;text-decoration:none;color:inherit;background:var(--card);
-  border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;
-  transition:border-color .15s, transform .15s}
-a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
-a.card .k{font-size:12px;color:var(--accent);letter-spacing:.06em}
-a.card .t{font-size:19px;font-weight:700;margin:3px 0 6px}
-a.card .d{font-size:14px;color:var(--mut);line-height:1.65}
-a.card .go{font-size:13.5px;color:var(--accent);margin-top:10px}
-.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-a.day{display:block;text-decoration:none;color:inherit;background:var(--card);
-  border:1px solid var(--line);border-radius:11px;padding:11px 13px}
-a.day:hover{border-color:var(--accent)}
-a.day .dt{font-size:15px;font-weight:700}
-a.day .dt span{font-size:12.5px;color:var(--mut);font-weight:400;margin-left:6px}
-a.day .tg{font-size:13.5px;color:var(--accent);margin:2px 0 3px}
-a.day .jj{font-size:12.5px;color:var(--mut);line-height:1.55}
-.qr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:6px}
-.qr figure{margin:0;text-align:center}
-.qr img{width:100%;max-width:150px;height:auto;background:#fff;padding:8px;
-  border-radius:10px;border:1px solid var(--line)}
-.qr figcaption{font-size:12.5px;color:var(--mut);margin-top:6px}
-.note{background:var(--card);border:1px solid var(--line);border-radius:12px;
-  padding:13px 15px;font-size:14px;color:var(--mut);line-height:1.8}
-.note b{color:var(--fg)}
-code{background:var(--chip);border:1px solid var(--line);border-radius:5px;
-  padding:1px 6px;font-size:13px;word-break:break-all}
-.foot{margin-top:34px;font-size:12.5px;color:var(--mut);text-align:center;line-height:1.8}
-@media (max-width:520px){
-  h1{font-size:23px} .wrap{padding:20px 14px 60px}
-  a.card .t{font-size:17.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(900px 480px at 12% -8%, rgba(58,125,93,.13), transparent 60%),
+    radial-gradient(700px 420px at 96% 4%, rgba(223,160,67,.12), transparent 62%);}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.serif{font-family:var(--serif)}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand .mk{width:28px;height:28px;border-radius:9px;background:var(--accent);color:#fff;
+  display:grid;place-items:center;font-size:15px;font-family:var(--serif);font-weight:700}
+:root[data-theme="dark"] .brand .mk{color:#10241a}
+.nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.nav a{text-decoration:none;color:var(--ink2);font-size:14px;padding:5px 10px;border-radius:999px}
+.nav a:hover{color:var(--accent);background:var(--card2)}
+.tbtn{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;
+  padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+.tbtn:hover{color:var(--accent);border-color:var(--accent)}
+
+/* hero */
+.hero{padding:54px 0 26px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 13px}
+.hero h1{font-family:var(--serif);font-size:clamp(32px,6.4vw,50px);line-height:1.18;
+  letter-spacing:-.01em;margin:18px 0 14px;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent);white-space:nowrap;
+  background:linear-gradient(transparent 68%, rgba(223,160,67,.35) 68%)}
+.lead{font-size:17px;color:var(--ink2);max-width:640px;margin:0 0 24px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:15px;
+  padding:11px 20px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);
+  color:#fff;font-weight:600;transition:transform .15s,box-shadow .15s}
+:root[data-theme="dark"] .btn{color:#0e2118}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.ghost{background:var(--card);color:var(--accent)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px;font-weight:500}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.stats div{font-size:13px;color:var(--mut)}
+.stats b{display:block;font-family:var(--serif);font-size:26px;color:var(--ink);line-height:1.2}
+
+/* sections */
+.sec{padding:34px 0 6px}
+.sec-h{margin-bottom:18px}
+.sec-h .kicker{font-size:12px;letter-spacing:.14em;color:var(--hot);font-weight:700;text-transform:uppercase}
+.sec-h h2{font-family:var(--serif);font-size:clamp(22px,4.2vw,30px);margin:4px 0 6px;line-height:1.3}
+.sec-h p{margin:0;color:var(--ink2);font-size:15px;max-width:660px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow);
+  transition:transform .16s,border-color .16s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card .top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.card .num{font:600 12px/1 ui-monospace,Consolas,monospace;color:var(--mut)}
+.card .tag{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--ink2)}
+.card .tag.g{background:rgba(58,125,93,.12);color:var(--accent)}
+.card .tag.o{background:rgba(201,86,42,.12);color:var(--hot)}
+.card h3{margin:0 0 6px;font-size:18px;font-family:var(--serif);line-height:1.35}
+.card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.65}
+.card .go{display:inline-block;margin-top:12px;font-size:13.5px;color:var(--accent);font-weight:600}
+.card.dark{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .card.dark{color:#0e2118}
+.card.dark h3{color:#fff}
+.card.dark p{color:rgba(255,255,255,.82)}
+.card.dark .go{color:#fff}
+.card.slim{padding:14px 16px}
+.card.slim h3{font-size:15.5px;margin-bottom:3px}
+.card.slim p{font-size:13.5px}
+
+/* mock banner */
+.banner{margin-top:14px;background:var(--card);border:1.5px dashed var(--hot);border-radius:16px;
+  padding:16px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner .bt{font-size:14px;color:var(--ink2)}
+.banner .bt b{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.banner .bl{display:flex;gap:8px;flex-wrap:wrap}
+
+/* resources */
+.resfilter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.resfilter button{font:inherit;font-size:13.5px;padding:6px 13px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink2)}
+.resfilter button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .resfilter button.on{color:#0e2118}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.r{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 17px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px}
+.r.hidden{display:none}
+.r .rt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.r h3{margin:0;font-size:16.5px;font-family:var(--serif);line-height:1.4}
+.r .cat{font-size:11.5px;padding:1px 7px;border-radius:999px;background:var(--card2);color:var(--ink2)}
+.r p{margin:0;font-size:13.8px;color:var(--ink2);line-height:1.65;flex:1}
+.r .meta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}
+.stars{position:relative;display:inline-block;font-size:14px;letter-spacing:1.5px;line-height:1;color:var(--line)}
+.stars::before{content:"★★★★★"}
+.stars b{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--gold);width:var(--p)}
+.stars b::before{content:"★★★★★"}
+.r .score{color:var(--ink2);font-weight:600}
+.r .links{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.r .links a{font-size:12.5px;text-decoration:none;padding:4px 10px;border-radius:8px;
+  border:1px solid var(--line);background:var(--card2);color:var(--ink2)}
+.r .links a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* more tools */
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 18px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.more a{text-decoration:none;font-size:14.5px;color:var(--ink2);padding:5px 0;display:flex;justify-content:space-between;border-bottom:1px dashed var(--line)}
+.more a:last-child{border-bottom:0}
+.more a:hover{color:var(--accent)}
+.more a span{color:var(--mut);font-size:12.5px}
+
+/* footer */
+footer{margin-top:44px;padding:26px 0 46px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
+footer .frow{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--accent);text-decoration:none}
+
+/* celebrate */
+.celebrate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(1200px 700px at 50% 0%, #24543d 0%, #12261b 55%, #0b1610 100%);
+  color:#f4f0e4;text-align:center;padding:24px}
+.celebrate[hidden]{display:none}
+.celebrate .in{position:relative;z-index:2;max-width:640px}
+.celebrate .k{font-size:13px;letter-spacing:.22em;color:#e9c27e;margin-bottom:16px}
+.celebrate h2{font-family:var(--serif);font-size:clamp(56px,16vw,120px);line-height:1;margin:0 0 18px;
+  font-weight:700;letter-spacing:-.02em;text-shadow:0 10px 40px rgba(0,0,0,.35)}
+.celebrate p{font-size:16px;line-height:1.8;color:rgba(244,240,228,.82);margin:0 auto 26px;max-width:460px}
+.celebrate .ce-stats{display:flex;justify-content:center;gap:28px;margin:0 0 30px;flex-wrap:wrap}
+.celebrate .ce-stats div{font-size:12px;color:rgba(244,240,228,.6)}
+.celebrate .ce-stats b{display:block;font-family:var(--serif);font-size:26px;color:#f4f0e4}
+.celebrate .ce-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.celebrate button,.celebrate a{font:inherit;font-size:15px;padding:11px 22px;border-radius:12px;cursor:pointer;
+  text-decoration:none;border:1px solid rgba(244,240,228,.4);background:transparent;color:#f4f0e4}
+.celebrate button.primary{background:#f0b65e;border-color:#f0b65e;color:#1c2a1f;font-weight:700}
+.confetti{position:absolute;inset:0;z-index:1;pointer-events:none}
+.confetti i{position:absolute;top:-8vh;width:8px;height:14px;border-radius:2px;opacity:.9;
+  animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
+body.ce-open{overflow:hidden}
+
+@media (max-width:640px){
+  .hero{padding:34px 0 18px}
+  .stats{gap:16px 22px}
+  .stats b{font-size:22px}
+  .nav a{padding:4px 7px;font-size:13px}
+  .brand span{display:none}
 }
-@media print{ .tbtn{display:none} body{background:#fff;color:#000} }
-</style></head><body><div class="wrap">
+@media print{.topbar,.celebrate{display:none}}
+</style></head><body>
 
-<div class="top">
-  <h1>2026 管综备考 · 入口</h1>
-  <span class="days">距初试 48 天</span>
-  <button class="tbtn" id="btnTheme">主题：跟随系统</button>
-</div>
-<p class="sub">入口按学习路径排好：先认题 → 读方法 → 每天做 → 再进写作与模考。<b>所有作答数据只存在你自己浏览器里</b>，服务器不收任何数据。</p>
+<header class="topbar"><div class="in">
+  <a class="brand" href="index.html"><span class="mk">管</span><span>管综自习室</span></a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#practice">练习</a>
+    <a href="#writing">写作</a>
+    <a href="#mock">模考</a>
+    <a href="#resources">资料</a>
+    <a href="#more">工具</a>
+  </nav>
+  <button class="tbtn" id="btnTheme" type="button">深色</button>
+</div></header>
 
-<a class="sprint" href="sprint.html">
-  <span class="sk">最后一周 · 每日打卡</span>
-  <span class="st">6:00 起床 · 21:00 一套题 · 23:00 睡觉</span>
-  <span class="sa">进入冲刺计划 →</span>
-</a>
-
-<nav class="quick" aria-label="直达链接">
-  <a href="sprint.html" style="font-weight:bold;border-color:#e65100;color:#e65100;">最后一周冲刺</a>
-  <span style="font-size:12px;font-weight:bold;color:#c62828;padding:3px 6px;">【统考真题】</span>
-  <a href="quiz.html" style="font-weight:bold;">2026 真题刷题器</a>
-  <a href="course.html">2026 真题写作</a>
-  <a href="kp.html">考点识别</a>
-  <a href="topics.html">考点专题</a>
-  <a href="kb/index.html">知识库</a>
-  <a href="daily/index.html">每日真题</a>
-  <a href="wrongbook.html">错题本</a>
-  <span style="border-left:1px solid var(--line);height:16px;margin:0 4px;"></span>
-  <span style="font-size:12px;font-weight:bold;color:#e65100;padding:3px 6px;">【机构模考】</span>
-  <a href="mock_all.html" style="font-weight:bold;color:var(--accent);">模考全卷总览 (1A-4A)</a>
-  <a href="recall.html">模考考点快认</a>
-  <a href="papers.html">模考写作精讲</a>
-</nav>
-
-<h2 style="color:#c62828;">🏛️ 历年统考真题专区 <small>国家硕士研究生统一入学考试官方真题</small></h2>
-<p style="color:var(--mut);font-size:13.5px;margin:-6px 0 14px;">本专区均为教育部官方全国统考真题（含 2026 统考真题），用于检验真实应试水平，与机构模拟题严格区分。</p>
-<div class="cards" style="margin-bottom:32px;">
-  <a class="card" href="quiz.html" style="border-top:3px solid #c62828;">
-    <div class="k" style="color:#c62828;">01 · 统考真题</div>
-    <div class="t">2026 统考真题刷题系统</div>
-    <div class="d">55 道 2026 统考真题，按必拿分／可选／跳过三档分层。双计时（总 180 分 + 客观 105 分）、每题耗时气泡图、四象限、错题集 + 艾宾浩斯复习队列、考点双向链接。</div>
-    <div class="go">开始真题测试 →</div>
-  </a>
-  <a class="card" href="course.html" style="border-top:3px solid #c62828;">
-    <div class="k" style="color:#c62828;">02 · 统考真题写作</div>
-    <div class="t">2026 统考真题写作精析</div>
-    <div class="d">2026 年统考真题写作双篇官方题解：论证有效性分析《以租代买》缺陷剖析；论说文《长期 vs 短期》审题立意与四段论标准范文。</div>
-    <div class="go">查看真题写作 →</div>
-  </a>
-  <a class="card" href="kp.html">
-    <div class="k">03 · 考点判定</div>
-    <div class="t">考点识别训练 · 20 个必考点</div>
-    <div class="d">每题只给题干，<b>10 秒内点出考点</b>；选对才放行看解析——20 个必考点逐项解析与思维错因。</div>
-    <div class="go">开始考点训练 →</div>
-  </a>
-  <a class="card" href="topics.html">
-    <div class="k">04 · 专题归纳</div>
-    <div class="t">考点专题 · 公式总表与陷阱</div>
-    <div class="d">数列、组合、绝对值·韦达、应用题、几何 5 大真题专题全覆盖，配分级样例题与防坑指南。</div>
-    <div class="go">打开专题页 →</div>
-  </a>
-  <a class="card" href="charts.html">
-    <div class="k">05 · 矢量图解</div>
-    <div class="t">图表解析 · 7 道真题难题</div>
-    <div class="d">韦达定理可行域、条件充分性判定路径等矢量 SVG 动效与几何空间推演。</div>
-    <div class="go">打开图表解析 →</div>
-  </a>
-  <a class="card" href="kb/index.html">
-    <div class="k">06 · 知识图谱</div>
-    <div class="t">知识库 · 双链与真题图谱</div>
-    <div class="d">44 个考点、55 道统考真题在同一张双向链接图谱中，双击点开即看引用关系。</div>
-    <div class="go">进入知识库 →</div>
-  </a>
-  <a class="card" href="wrongbook.html">
-    <div class="k">07 · 复盘工具</div>
-    <div class="t">错题本 · 一本收全部</div>
-    <div class="d">刷题与辨题中答错的题目自动汇总，按艾宾浩斯 1/2/4/7/15 天遗忘曲线滚动复习。</div>
-    <div class="go">打开错题本 →</div>
-  </a>
+<div class="celebrate" id="celebrate" hidden>
+  <div class="confetti" id="confetti"></div>
+  <div class="in">
+    <div class="k">2026 管理类联考 · 初试结束</div>
+    <h2>考完了。</h2>
+    <p>把笔放下，先去吃顿好的。这个自习室会留在这儿，给下一届的人用。</p>
+    <div class="ce-stats">
+      <div><b>55</b>2026 统考真题</div>
+      <div><b>4</b>模拟卷</div>
+      <div><b>6</b>考点专题</div>
+      <div><b>16</b>份打印资料</div>
+    </div>
+    <div class="ce-btns">
+      <button class="primary" id="ceClose" type="button">收工</button>
+      <a href="#resources" id="ceGo">看看资料</a>
+    </div>
+  </div>
 </div>
 
-<h2 style="border-top:2px dashed var(--line);padding-top:24px;">✍️ 写作训练专区 <small>五种练法，各练一块</small></h2>
-<div class="cards" style="margin-bottom:32px;">
-  <a class="card" href="fill.html" style="border-top:3px solid #2e6b4f;">
-    <div class="k">写作·用词与衔接</div>
-    <div class="t">用词补全 · 段落排序与衔接</div>
-    <div class="d">把段落拆成空，选连接词、选句子、排顺序；练的是下笔前先看逻辑。</div>
-    <div class="go">做填空→</div>
-  </a>
-  <a class="card" href="examples.html" style="border-top:3px solid #2e6b4f;">
-    <div class="k">写作·论据</div>
-    <div class="t">论据拆解 · 例子与难题</div>
-    <div class="d">一个例子怎么改成三个角度；练的是把素材拆成能写的论据。</div>
-    <div class="go">拆例子→</div>
-  </a>
-  <a class="card" href="drill.html" style="border-top:3px solid #2e6b4f;">
-    <div class="k">写作·骨架</div>
-    <div class="t">骨架拼装 · 起承转合四段</div>
-    <div class="d">只拼结构不写全文；练的是开头、分论、收尾各写一句。</div>
-    <div class="go">拼骨架→</div>
-  </a>
-  <a class="card" href="breakdown.html" style="border-top:3px solid #2e6b4f;">
-    <div class="k">写作·拆解</div>
-    <div class="t">结构拆解 · 逻辑链与缺陷</div>
-    <div class="d">逐段看范文怎么推，哪一步跳了；练的是读懂再写。</div>
-    <div class="go">看拆解→</div>
-  </a>
-  <a class="card" href="training.html" style="border-top:3px solid #2e6b4f;">
-    <div class="k">写作·实战</div>
-    <div class="t">实战工坊 · 按题型专项练</div>
-    <div class="d">论效找漏洞、论说审题立意、英语二三套模板，分题型练。</div>
-    <div class="go">进工坊→</div>
-  </a>
-</div>
+<main class="wrap">
+<section class="hero" id="top">
+  <span class="eyebrow">2026 管理类联考 · 免费自学站</span>
+  <h1 class="serif">把管综的题和资料，<br>收进<em>一个页面</em>。</h1>
+  <p class="lead">2026 统考真题、四套机构模考、写作训练，还有可以直接打印的背诵图和模板。不用注册，不弹广告，做题记录只存在你自己的浏览器里。</p>
+  <div class="cta">
+    <a class="btn" href="quiz.html">开始刷 2026 真题 →</a>
+    <a class="btn ghost" href="#resources">下载背诵资料</a>
+  </div>
+  <div class="stats">
+    <div><b>55</b>道统考真题</div>
+    <div><b>4</b>套机构模考</div>
+    <div><b>6</b>个考点专题</div>
+    <div><b>16</b>份可打印资料</div>
+    <div><b>0</b>元，无登录</div>
+  </div>
+</section>
 
-<h2 style="color:#e65100;border-top:2px dashed var(--line);padding-top:24px;">🎯 机构模考冲刺区（1A / 2A / 3A / 4A）<small>华章模考卷 · 全套全真模拟试题</small></h2>
-<p style="color:var(--mut);font-size:13.5px;margin:-6px 0 14px;"><b>【特别标明】</b>本专区试卷全部为<b>华章机构全真模拟试卷（模考题）</b>，非教育部统考真题。供考前套题拉练、多题型适应，与历年统考真题严格隔开。</p>
-<div class="cards">
-  <a class="card" href="mock_all.html" style="border:2px solid var(--accent);background:var(--card);">
-    <div class="k" style="font-weight:bold;color:var(--accent);">模考全貌 · 1A / 2A / 3A / 4A / EA</div>
-    <div class="t">模考全卷总览 · 一站式备考大矩阵</div>
-    <div class="d">集中汇总 1A、2A、3A、4A 及 EA/C 模拟卷全部科目。数学（25题）、逻辑（30题）、中英写作各卷状态与解析直通看板，一键直达对应练习。</div>
-    <div class="go" style="font-weight:bold;">打开模考总览大看板 →</div>
-  </a>
-  <a class="card" href="mock4a.html" style="border:2px solid #e65100;background:var(--card);">
-    <div class="k" style="font-weight:bold;color:#e65100;">最新入库 · 4A 专属试题与解析</div>
-    <div class="t">模考 4A 实战 · 互动测验与权威解析</div>
-    <div class="d"><b>【模考卷】</b>涵盖 4A 中文写作（AI 降本增效 5 缺陷 + 标杆对标因地制宜）、英语二写作（翻译+建议信+AI图表作文）、数学 25 题与逻辑 30 题推演，缺页题醒目标明。</div>
-    <div class="go" style="color:#e65100;font-weight:bold;">查看 4A 试题与解析 →</div>
-  </a>
-  <a class="card" href="recall.html">
-    <div class="k">模考练题 · 1A~4A</div>
-    <div class="t">模考考点快认 · 考点直映与快速判定</div>
-    <div class="d"><b>【模考题专区】</b>收录 1A/2A/3A/4A 模拟卷数学与逻辑共 192 道模拟题，顶部支持切换 4A/1A/2A/3A，先辨考点再做题。</div>
-    <div class="go">进入模考认题 →</div>
-  </a>
-  <a class="card" href="papers.html">
-    <div class="k">模考写作 · 中英全套</div>
-    <div class="t">模考写作全析 · 中英分级精讲与采分要点</div>
-    <div class="d"><b>【模考写作】</b>收录 1A/2A/3A/4A 模拟题论效、论说与英语二翻译、建议信、图表大作文。专门提供程序员直白三类文稳过范文。</div>
-    <div class="go">查看模考写作精讲 →</div>
-  </a>
-  <a class="card" href="mock2a.html">
-    <div class="k">2A 专项 · 模考档案</div>
-    <div class="t">模考 2A · 管综 90 分冲刺档案</div>
-    <div class="d">2A 模拟卷数学 25 题与逻辑 30 题全解析，配二次校验与穷举验算脚本。</div>
-    <div class="go">查看 2A 档案 →</div>
-  </a>
-</div>
+<section class="sec" id="practice">
+  <div class="sec-h">
+    <div class="kicker">Start here</div>
+    <h2 class="serif">先做这三件事</h2>
+    <p>如果不知道从哪开始：先刷一套真题，再按专题补漏，最后练写作。做完的错题会自动进错题本。</p>
+  </div>
+  <div class="grid">
+    <a class="card" href="quiz.html">
+      <div class="top"><span class="num">01</span><span class="tag g">统考真题</span></div>
+      <h3>2026 真题刷题</h3>
+      <p>55 道 2026 统考真题。分必拿分、可选、可跳三档，双计时，带错题集和复习提醒。</p>
+      <span class="go">开始做题 →</span>
+    </a>
+    <a class="card" href="topics.html">
+      <div class="top"><span class="num">02</span><span class="tag">考点</span></div>
+      <h3>考点专题</h3>
+      <p>数列、绝对值与韦达、因式分解、应用题、计数与概率、几何。每个专题：公式、坑、样例题。</p>
+      <span class="go">打开专题 →</span>
+    </a>
+    <a class="card" href="recall.html">
+      <div class="top"><span class="num">03</span><span class="tag g">认题</span></div>
+      <h3>认题训练</h3>
+      <p>先看题干选考点，选对才放行。四套模考的数学、逻辑题都在这儿，练的是第一眼判断。</p>
+      <span class="go">练第一眼 →</span>
+    </a>
+    <a class="card" href="mock_all.html">
+      <div class="top"><span class="num">04</span><span class="tag o">机构模考</span></div>
+      <h3>模考总览 1A–4A</h3>
+      <p>四套机构模拟卷的数学、逻辑、中英文写作，按卷按科排列，想练哪套点哪套。</p>
+      <span class="go">打开总览 →</span>
+    </a>
+    <a class="card" href="training.html">
+      <div class="top"><span class="num">05</span><span class="tag">写作</span></div>
+      <h3>写作训练</h3>
+      <p>论证有效性分析、论说文、英语二写作，分题型练。每篇都配了能直接抄的三类文模板。</p>
+      <span class="go">进写作工坊 →</span>
+    </a>
+    <a class="card" href="wrongbook.html">
+      <div class="top"><span class="num">06</span><span class="tag">复盘</span></div>
+      <h3>错题本</h3>
+      <p>刷题和认题里做错的题自动收进来，按 1 / 2 / 4 / 7 / 15 天提醒你再看一遍。</p>
+      <span class="go">打开错题本 →</span>
+    </a>
+  </div>
+</section>
 
-<h2>本周七天 <small>2026-11-02 ~ 11-08</small></h2>
-<div class="week">  <a class="day" href="daily/d1.html"><div class="dt">11-02<span>周一</span></div><div class="tg">应用题专项</div><div class="jj">真题 1/2/10/13/16 + 母题 T1/T5/T10 · 60 分钟</div></a>
-  <a class="day" href="daily/d2.html"><div class="dt">11-03<span>周二</span></div><div class="tg">几何与立体</div><div class="jj">真题 3/5/6/14/15 + 母题 T14/T20/T23 · 60 分钟</div></a>
-  <a class="day" href="daily/d3.html"><div class="dt">11-04<span>周三</span></div><div class="tg">代数与函数</div><div class="jj">真题 9/17/19/20/21 + 母题 T25/T35/T28 · 65 分钟</div></a>
-  <a class="day" href="daily/d4.html"><div class="dt">11-05<span>周四</span></div><div class="tg">排列组合与概率</div><div class="jj">真题 7/8/11/15 + 母题 T40/T43/T49/T52 · 60 分钟</div></a>
-  <a class="day" href="daily/d5.html"><div class="dt">11-06<span>周五</span></div><div class="tg">逻辑·论证（14 类谬误）</div><div class="jj">真题 26/27/28/29/30/32/33/34 · 50 分钟</div></a>
-  <a class="day" href="daily/d6.html"><div class="dt">11-07<span>周六</span></div><div class="tg">逻辑·分析推理</div><div class="jj">真题 41/42/43/45/46/48/52/54 · 60 分钟</div></a>
-  <a class="day" href="daily/d7.html"><div class="dt">11-08<span>周日</span></div><div class="tg">整卷复盘 + 母题回炉</div><div class="jj">真题 9/13/17/24/25/37/40 + 母题 T7 · 75 分钟</div></a></div>
+<section class="sec" id="writing">
+  <div class="sec-h">
+    <div class="kicker">Writing</div>
+    <h2 class="serif">写作：五种练法，各练一块</h2>
+    <p>写作不是看范文就会的。这里把它拆成填空、论据、骨架、拆解、整篇五件事，每次练一块，十分钟也够。</p>
+  </div>
+  <div class="grid">
+    <a class="card slim" href="papers.html">
+      <h3>模考写作全析</h3>
+      <p>1A–4A 中英写作：论效、论说、翻译、建议信、图表作文，配三类文范文。</p>
+    </a>
+    <a class="card slim" href="training.html">
+      <h3>实战工坊</h3>
+      <p>按题型练论效、论说和英语二，写完能对照采分点。</p>
+    </a>
+    <a class="card slim" href="fill.html">
+      <h3>用词与衔接</h3>
+      <p>把段落挖空，选连接词、排句子。练下笔前的逻辑顺序。</p>
+    </a>
+    <a class="card slim" href="examples.html">
+      <h3>例子与难题</h3>
+      <p>一个例子拆成三个角度，把素材变成能直接写的论据。</p>
+    </a>
+    <a class="card slim" href="drill.html">
+      <h3>骨架拼装</h3>
+      <p>只拼结构不写全文：开头、分论点、收尾各写一句。</p>
+    </a>
+    <a class="card slim" href="breakdown.html">
+      <h3>结构拆解</h3>
+      <p>逐段看范文怎么推，哪一步跳了，练的是读懂再写。</p>
+    </a>
+  </div>
+</section>
 
-<h2>手机扫一下 <small>二维码已内联，断网也能显示</small></h2>
-<div class="qr">
-  <figure><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEICAIAAAAslP2oAAAFAklEQVR4nO3dUYosNRiA0bniOmxw/2sS2o20z+pXaCAhyZ1z3oShuqftj1zqn1R+fD6fL+DvfvnHfwPCgGbFgCAMCMKAIAwIwoAgDAjCgCAMCMKAIAwIwoAgDAjCgPDr16DX77993eD9x59TrvP0+45ef9bnNut1V38+pxn9fa0YEIQBQRgQhAFBGBCEAUEYMGOO8WTWffHV99FHf/7p9xqdD+yae+zyvuT78MSKAUEYEIQBQRgQhAFBGBCEASvnGKftQ5h1/dF5xWk/P3qdJ+/D9m+s/j5YMSAIA4IwIAgDgjAgCAOCMGDHHOMWq5+/tGufya73fzsrBgRhQBAGBGFAEAYEYUAQBoRvN8eYtT9h1j6KUaPX37Xv4nZWDAjCgCAMCMKAIAwIwoAgDNgxx/hu98V3zStGr7PL+7D388SKAUEYEIQBQRgQhAFBGBCEASvnGLecS33a+RW75h6zfv7278MTKwYEYUAQBgRhQBAGBGFAEAbMmGPc8vf0u/ys843v9n2wYkAQBgRhQBAGBGFAEAYEYcCMOcZp50nfsn/gtP0Pt1//yazvoRUDgjAgCAOCMCAIA4IwIAgDwo/P5/M1w6z73KvnJKv3RZw2P7ll3vI+7DwQKwYEYUAQBgRhQBAGBGFAEAbsOOd71Or74qPXWX2/f9dzpZ7Met3XYfsrRlkxIAgDgjAgCAOCMCAIA4IwYMcc47R9FLPmBrv2J/ysXod9DlYMCMKAIAwIwoAgDAjCgCAMWHk+xmnXWX3/e/U+itVmzXleh80fZr0fKwYEYUAQBgRhQBAGBGFAEAbMOB/jtPMiTjtnY7Xb5ye3nDtuxYAgDAjCgCAMCMKAIAwIwoCV53zPctq5CrvO31jttPO5R63e72HFgCAMCMKAIAwIwoAgDAjCgBvmGE9ueX7RLLfsM3kv/vxXn4vyxIoBQRgQhAFBGBCEAUEYEIQBO87HmPX3+rdfZ/W+hdvPQX8dtg/HigFBGBCEAUEYEIQBQRgQhAErz8dY/ffxpz3XaNTq33f0OqPem+YPu+YbVgwIwoAgDAjCgCAMCMKAIAzYcc73qNX7JW6ZGzy55TyK16b5g+dKwUL+KQVBGBCEAcKA/8eKAUEYcNJ+jFvO517ttPe5a7/NaawYEIQBQRgQhAFBGBCEAUEYMON8jO92H331HOa05yk9eU06H+OWz8GKAUEYEIQBQRgQhAFBGBCEATP2Y9zulucd3X6+x5Nd+3NGWTEgCAOCMCAIA4IwIAgDgjBgxn6M0+6vj97/Xn3Ow2n7FlbPSV6b9sOsnm9YMSAIA4IwIAgDgjAgCAOCMGDlc6VOO89h9XVW7+t4uv5p51G8J73u6vmS50rBBP4pBUEYEIQBQRgQhAFBGLDjfIzTznmYdf3V+1JOe97Ua/HrnjafsWJAEAYEYUAQBgRhQBAGBGHADed873LaudSz9oesPnf8vfj5Ubuel2XFgCAMCMKAIAwIwoAgDAjCgGCO8R927QcYtevcjNdh+0Nm/f+yYkAQBgRhQBAGBGFAEAYEYcCOOcZ3mwPMmg+svs7q111t9b4RKwYEYUAQBgRhQBAGBGFAEAaEH5/P52vEafezb3k+0qzzN1bvu1j9Pp+sns+MsmJAEAYEYUAQBgRhQBAGBGHAjDkGfAdWDAjCgCAMCMKAIAwIwoAgDAjCgCAMCMKAIAwIwoAgDAjCgCAM+Pq3vwDkAi5ITjNFSQAAAABJRU5ErkJggg==" alt="入口二维码"><figcaption>入口<br>本页</figcaption></figure>
-  <figure><img src="data:image/png;base64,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" alt="刷题器二维码"><figcaption>刷题器</figcaption></figure>
-  <figure><img src="data:image/png;base64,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" alt="阅读版二维码"><figcaption>阅读版</figcaption></figure>
-</div>
+<section class="sec" id="mock">
+  <div class="sec-h">
+    <div class="kicker">Mock exams</div>
+    <h2 class="serif">机构模考 1A–4A</h2>
+    <p>这四套是培训机构的全真模拟卷，不是教育部统考真题。练节奏、练新题可以，别拿它们估分。</p>
+  </div>
+  <div class="banner">
+    <div class="bt"><b>四套模考，数学 25 题 + 逻辑 30 题 + 中英写作</b>答案、解析、逐题推演都做完了；缺页的题目标了“缺页”。</div>
+    <div class="bl">
+      <a class="btn sm" href="mock_all.html">全卷总览</a>
+      <a class="btn sm ghost" href="recall.html">考点快认</a>
+      <a class="btn sm ghost" href="mock4a.html">4A 实战</a>
+      <a class="btn sm ghost" href="papers.html">写作精讲</a>
+      <a class="btn sm ghost" href="bank.html">搜题</a>
+    </div>
+  </div>
+</section>
 
-<h2>三条须知</h2>
-<div class="note">
-<b>一、数据在本地，不跨设备。</b>进度存在浏览器 localStorage，换设备请在「统计」页用<b>导出进度 / 导入进度</b>搬。
-<br>
-<b>二、不同域名是两套数据。</b><code>github.io</code> 和临时隧道 <code>trycloudflare.com</code> 各存各的，别混着用。
-<br>
-<b>三、真题缺口。</b>2026 卷里第 14/15/31 题原卷配图丢失、第 55 题条件存疑且答案键缺失，这 4 题已标为跳过档。2024 / 2025 真题尚未入库。
-</div>
+<section class="sec" id="resources">
+  <div class="sec-h">
+    <div class="kicker">Library</div>
+    <h2 class="serif">资料下载</h2>
+    <p>自己整理的单页图解、写作抄写本和复盘笔记，都能直接打印。星级是内容密度和好用的程度，半星表示介于两档之间。</p>
+  </div>
 
-<p class="foot">题目来源：2026 年 199 管综真题（数学答案已脚本验算）＋《管综数学母题 60 题》。<br>
-本站为个人备考用途的静态页，不收集任何用户数据。</p>
+  <div class="resfilter" id="resfilter">
+    <button class="on" data-f="all">全部</button>
+    <button data-f="cs">背诵图解</button>
+    <button data-f="write">写作模板</button>
+    <button data-f="notes">复盘笔记</button>
+    <button data-f="ref">原始资料</button>
+  </div>
 
-</div>
+  <div class="res" id="reslist">
+    <article class="r" data-cat="cs">
+      <div class="rt"><h3>终极背诵图解 · 合订本（全解版）</h3><span class="cat">背诵图解</span></div>
+      <p>数学、逻辑、写作各一页，答案和考点都在正面。考前每天翻一遍，进考场前再看一眼。</p>
+      <div class="meta"><span class="stars" style="--p:90%"><b></b></span><span class="score">4.5</span><span>PDF · 4 页 · 1.3 MB</span></div>
+      <div class="links"><a href="resources/cs-all-answers.pdf">PDF</a><a href="resources/cs-all-answers.html">网页版</a></div>
+    </article>
+
+    <article class="r" data-cat="cs">
+      <div class="rt"><h3>数学 · 单页图解（全解版）</h3><span class="cat">背诵图解</span></div>
+      <p>一张图过完管综数学常考点，公式和适用条件写在一起。</p>
+      <div class="meta"><span class="stars" style="--p:90%"><b></b></span><span class="score">4.5</span><span>PDF · 1 页 · 0.6 MB</span></div>
+      <div class="links"><a href="resources/cs-math-answers.pdf">PDF</a></div>
+    </article>
+
+    <article class="r" data-cat="cs">
+      <div class="rt"><h3>逻辑 · 单页图解（全解版）</h3><span class="cat">背诵图解</span></div>
+      <p>形式逻辑连接词、矛盾关系、削弱加强的判定顺序，一页看完。</p>
+      <div class="meta"><span class="stars" style="--p:90%"><b></b></span><span class="score">4.5</span><span>PDF · 1 页 · 0.8 MB</span></div>
+      <div class="links"><a href="resources/cs-logic-answers.pdf">PDF</a></div>
+    </article>
+
+    <article class="r" data-cat="cs">
+      <div class="rt"><h3>写作 · 单页图解（全解版）</h3><span class="cat">背诵图解</span></div>
+      <p>论证有效性分析的漏洞清单、论说文结构、英语二写作模板。</p>
+      <div class="meta"><span class="stars" style="--p:80%"><b></b></span><span class="score">4.0</span><span>PDF · 1 页 · 0.5 MB</span></div>
+      <div class="links"><a href="resources/cs-writing-answers.pdf">PDF</a></div>
+    </article>
+
+    <article class="r" data-cat="cs">
+      <div class="rt"><h3>完形填空默写版 · 合订本</h3><span class="cat">背诵图解</span></div>
+      <p>把全解版里的答案挖空，背完拿来默写。还不会的时候别硬默。</p>
+      <div class="meta"><span class="stars" style="--p:80%"><b></b></span><span class="score">4.0</span><span>PDF · 4 页 · 1.1 MB</span></div>
+      <div class="links"><a href="resources/cs-all-blank.pdf">PDF</a><a href="resources/cs-all-blank.html">网页版</a></div>
+    </article>
+
+    <article class="r" data-cat="cs">
+      <div class="rt"><h3>完形填空默写版 · 分科</h3><span class="cat">背诵图解</span></div>
+      <p>数学、逻辑、写作分开的单页，带完整题干，打印一张默一张。</p>
+      <div class="meta"><span class="stars" style="--p:80%"><b></b></span><span class="score">4.0</span><span>PDF × 3 · 各 1 页</span></div>
+      <div class="links"><a href="resources/cs-math-blank.pdf">数学</a><a href="resources/cs-logic-blank.pdf">逻辑</a><a href="resources/cs-writing-blank.pdf">写作</a></div>
+    </article>
+
+    <article class="r" data-cat="cs">
+      <div class="rt"><h3>终极背诵图解 · 完整打包</h3><span class="cat">背诵图解</span></div>
+      <p>合订本 + 分科的 HTML 和 PDF 全部在里面，打印或手机看都行。</p>
+      <div class="meta"><span class="stars" style="--p:90%"><b></b></span><span class="score">4.5</span><span>ZIP · 8.2 MB</span></div>
+      <div class="links"><a href="resources/cs-pack-2026-12-17.zip">下载 ZIP</a></div>
+    </article>
+
+    <article class="r" data-cat="write">
+      <div class="rt"><h3>中英文写作抄写本 · 合订本</h3><span class="cat">写作模板</span></div>
+      <p>中文三类半范文和英文模板放一起，句子短、词不难，照着抄一遍就能写完。</p>
+      <div class="meta"><span class="stars" style="--p:90%"><b></b></span><span class="score">4.5</span><span>PDF · 0.9 MB</span></div>
+      <div class="links"><a href="resources/copybook-all.pdf">PDF</a></div>
+    </article>
+
+    <article class="r" data-cat="write">
+      <div class="rt"><h3>中文写作抄写本</h3><span class="cat">写作模板</span></div>
+      <p>论效 + 论说，每段留了空格，练的是手感和字数。</p>
+      <div class="meta"><span class="stars" style="--p:80%"><b></b></span><span class="score">4.0</span><span>PDF · 0.6 MB</span></div>
+      <div class="links"><a href="resources/copybook-cn.pdf">PDF</a></div>
+    </article>
+
+    <article class="r" data-cat="write">
+      <div class="rt"><h3>英文写作抄写本</h3><span class="cat">写作模板</span></div>
+      <p>小作文和大作文的整段模板，Plain English，不生僻。</p>
+      <div class="meta"><span class="stars" style="--p:80%"><b></b></span><span class="score">4.0</span><span>PDF · 0.3 MB</span></div>
+      <div class="links"><a href="resources/copybook-en.pdf">PDF</a></div>
+    </article>
+
+    <article class="r" data-cat="notes">
+      <div class="rt"><h3>数学错题考点图</h3><span class="cat">复盘笔记</span></div>
+      <p>把常错的题按考点串成一张图，能看出自己反复栽在哪一类上。</p>
+      <div class="meta"><span class="stars" style="--p:90%"><b></b></span><span class="score">4.5</span><span>PDF / PNG · 0.8 MB</span></div>
+      <div class="links"><a href="resources/math-error-map.pdf">PDF</a><a href="resources/math-error-map.png">PNG</a></div>
+    </article>
+
+    <article class="r" data-cat="notes">
+      <div class="rt"><h3>三节课解析笔记</h3><span class="cat">复盘笔记</span></div>
+      <p>逻辑、数学、英语写作三节课的板书整理，带时间轴和自测题。</p>
+      <div class="meta"><span class="stars" style="--p:70%"><b></b></span><span class="score">3.5</span><span>PDF · 0.5 MB</span></div>
+      <div class="links"><a href="resources/class-notes.pdf">PDF</a></div>
+    </article>
+
+    <article class="r" data-cat="ref">
+      <div class="rt"><h3>数学公式速查</h3><span class="cat">原始资料</span></div>
+      <p>20 个专题的公式表：奇偶、质数、整式、函数、数列、几何、概率。</p>
+      <div class="meta"><span class="stars" style="--p:80%"><b></b></span><span class="score">4.0</span><span>PDF · 17 页 · 0.5 MB</span></div>
+      <div class="links"><a href="resources/ref-math-formula.pdf">PDF</a></div>
+    </article>
+
+    <article class="r" data-cat="ref">
+      <div class="rt"><h3>逻辑形式推理速查</h3><span class="cat">原始资料</span></div>
+      <p>联言、选言、假言命题的连接词和矛盾关系，以及“除非、否则”的六种写法。</p>
+      <div class="meta"><span class="stars" style="--p:80%"><b></b></span><span class="score">4.0</span><span>PDF · 19 页 · 0.3 MB</span></div>
+      <div class="links"><a href="resources/ref-logic.pdf">PDF</a></div>
+    </article>
+
+    <article class="r" data-cat="ref">
+      <div class="rt"><h3>论说文模板与万能句</h3><span class="cat">原始资料</span></div>
+      <p>评分标准、标点规范、辩证式和并列式框架，以及 50 句万能过渡。</p>
+      <div class="meta"><span class="stars" style="--p:70%"><b></b></span><span class="score">3.5</span><span>PDF · 14 页 · 0.2 MB</span></div>
+      <div class="links"><a href="resources/ref-cn-writing.pdf">PDF</a></div>
+    </article>
+
+    <article class="r" data-cat="ref">
+      <div class="rt"><h3>英语小作文与图表作文模板</h3><span class="cat">原始资料</span></div>
+      <p>书信五步、大作文三段、动态图四句和七个万能原因，Word 版可以自己改。</p>
+      <div class="meta"><span class="stars" style="--p:70%"><b></b></span><span class="score">3.5</span><span>DOCX · 0.1 MB</span></div>
+      <div class="links"><a href="resources/ref-en-writing.docx">下载</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="more">
+  <div class="sec-h">
+    <div class="kicker">More</div>
+    <h2 class="serif">还有这些</h2>
+  </div>
+  <div class="more">
+    <a href="kp.html">考点识别 <span>20 个必考点</span></a>
+    <a href="daily/index.html">每日真题 <span>7 天小练</span></a>
+    <a href="kb/index.html">知识库 <span>双链图谱</span></a>
+    <a href="charts.html">图表解析 <span>7 道难题</span></a>
+    <a href="bank.html">题库 <span>按考点搜题</span></a>
+    <a href="course.html">2026 真题写作 <span>官方题解</span></a>
+    <a href="sprint-notes.html">考前速查 <span>四份资料提炼</span></a>
+    <a href="mocks.html">模考档案 <span>2A 专项</span></a>
+    <a href="sprint.html">最后一周冲刺 <span>2026 存档</span></a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="frow">
+    <div><b style="color:var(--ink)">管综自习室</b> · 免费使用，不用登录。做题记录只存在你自己的浏览器里。</div>
+    <div><a href="#top">回到顶部</a> · <a href="#" id="reopenCe">再看一次考完画面</a></div>
+  </div>
+  <p style="margin:10px 0 0">题目来自公开的统考真题与机构模拟卷；单页图解和写作模板为个人整理，仅供学习使用。</p>
+</div></footer>
+
 <script>
 (function(){
-  var MODES = ['auto','dark','light'], LABEL = {auto:'主题：跟随系统', dark:'主题：深色', light:'主题：浅色'};
-  var cur = 'auto';
-  try { cur = localStorage.getItem('portal-theme') || 'auto'; } catch(e){}
-  function apply(){
-    if(cur === 'auto') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', cur);
-    var b = document.getElementById('btnTheme');
-    if(b) b.textContent = LABEL[cur];
+  var root=document.documentElement;
+  var saved=null; try{saved=localStorage.getItem('kaoyan.theme');}catch(e){}
+  if(saved==='dark'||saved==='light') root.setAttribute('data-theme', saved);
+  var btn=document.getElementById('btnTheme');
+  function isDark(){
+    if(root.getAttribute('data-theme')==='dark') return true;
+    if(root.getAttribute('data-theme')==='light') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
-  apply();
-  document.getElementById('btnTheme').addEventListener('click', function(){
-    cur = MODES[(MODES.indexOf(cur) + 1) % MODES.length];
-    try { localStorage.setItem('portal-theme', cur); } catch(e){}
-    apply();
+  function label(){ if(btn) btn.textContent = isDark() ? '浅色' : '深色'; }
+  label();
+  if(btn) btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{localStorage.setItem('kaoyan.theme', next);}catch(e){}
+    label();
   });
+
+  var fbox=document.getElementById('resfilter');
+  if(fbox) fbox.addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var f=b.getAttribute('data-f');
+    Array.prototype.forEach.call(fbox.querySelectorAll('button'), function(x){ x.classList.toggle('on', x===b); });
+    Array.prototype.forEach.call(document.querySelectorAll('#reslist .r'), function(c){
+      c.classList.toggle('hidden', f!=='all' && c.getAttribute('data-cat')!==f);
+    });
+  });
+
+  var ce=document.getElementById('celebrate');
+  var conf=document.getElementById('confetti');
+  function openCe(){
+    if(!ce) return;
+    ce.hidden=false; document.body.classList.add('ce-open');
+    if(conf && !conf.getAttribute('data-done')){
+      conf.setAttribute('data-done','1');
+      var colors=['#f0b65e','#e07a4b','#9fd8b6','#f4f0e4','#c9a2e0','#7fc7c0'];
+      for(var i=0;i<72;i++){
+        var el=document.createElement('i');
+        el.style.left=(Math.random()*100)+'vw';
+        el.style.background=colors[i%colors.length];
+        el.style.animationDuration=(3.2+Math.random()*3.2)+'s';
+        el.style.animationDelay=(-Math.random()*4)+'s';
+        el.style.width=(5+Math.random()*5)+'px';
+        el.style.height=(9+Math.random()*9)+'px';
+        el.style.opacity=(0.55+Math.random()*0.45);
+        conf.appendChild(el);
+      }
+    }
+  }
+  function closeCe(){
+    if(!ce) return;
+    ce.hidden=true; document.body.classList.remove('ce-open');
+    try{localStorage.setItem('kaoyan.celebrate.v1','1');}catch(e){}
+  }
+  var dismissed=false; try{dismissed=!!localStorage.getItem('kaoyan.celebrate.v1');}catch(e){}
+  var now=new Date();
+  if(!dismissed && now>=new Date(2026,11,19) && now<new Date(2027,0,15)) openCe();
+  var c1=document.getElementById('ceClose'), c2=document.getElementById('ceGo');
+  if(c1) c1.addEventListener('click', closeCe);
+  if(c2) c2.addEventListener('click', closeCe);
+  var re=document.getElementById('reopenCe');
+  if(re) re.addEventListener('click', function(e){ e.preventDefault(); openCe(); });
 })();
 </script>
 </body></html>
